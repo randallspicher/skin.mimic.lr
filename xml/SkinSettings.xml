@@ -190,7 +190,7 @@
                             <aspectratio scalediffuse="false">keep</aspectratio>
                             <texture background="true"
                                 fallback="DefaultAddon.png"
-                                diffuse="diffuse/list-icon.png">$INFO[ListItem.Icon]</texture>
+                                diffuse="diffuse/list-icon.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="label">
                             <textoffsetx>100</textoffsetx>
@@ -226,7 +226,7 @@
                             <aspectratio scalediffuse="false">keep</aspectratio>
                             <texture background="true"
                                 fallback="DefaultAddon.png"
-                                diffuse="diffuse/list-icon.png">$INFO[ListItem.Icon]</texture>
+                                diffuse="diffuse/list-icon.png">$INFO[ListItem.Art(thumb)]</texture>
                         </control>
                         <control type="label">
                             <textoffsetx>100</textoffsetx>
