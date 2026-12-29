@@ -2,7 +2,6 @@
 <window>
     <defaultcontrol always="true">6</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>399</left>
         <top>165</top>
     </coordinates>
@@ -115,7 +114,7 @@
 				<left>920</left>
 				<top>80</top>
 				<onleft>61</onleft>
-				<itemgap>dialogbuttons_itemgap</itemgap>
+				<itemgap>6</itemgap>
 				<onright>6</onright>
 
 				 <control type="button" id="7">

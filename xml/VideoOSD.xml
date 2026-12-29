@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<coordinates>
-		<system>1</system>
 		<left>0</left>
 		<top>0</top>
 	</coordinates>
@@ -248,7 +247,6 @@
 					<font>IconNormal</font>
 					<onclick>PVR.ToggleRecordPlayingChannel</onclick>
 					<enable>Pvr.CanRecordPlayingChannel</enable>
-					<usealttexture>Pvr.IsRecordingPlayingChannel</usealttexture>
 					<visible>VideoPlayer.Content(livetv) + !Pvr.IsRecordingPlayingChannel</visible>
 				</control>
 				<control type="button" id="716">
@@ -263,7 +261,6 @@
 					<animation effect="fade" start="100" end="0" delay="650" time="350" loop="true" condition="true">conditional</animation>
 					<onclick>PVR.ToggleRecordPlayingChannel</onclick>
 					<enable>Pvr.CanRecordPlayingChannel</enable>
-					<usealttexture>Pvr.IsRecordingPlayingChannel</usealttexture>
 					<visible>VideoPlayer.Content(livetv) + Pvr.IsRecordingPlayingChannel</visible>
 				</control>
 
@@ -343,7 +340,7 @@
 					<height>64</height>
 					<font>IconNormal</font>
 					<onclick>ActivateWindow(Teletext)</onclick>
-					<visible>Pvr.HasTxt</visible>
+					<visible>VideoPlayer.HasTeletext</visible>
 				</control>
 
 
@@ -398,7 +395,7 @@
 		</control>
 		
 		<control type="label" id="799">
-		<sedcription>hidden control to hold rule for tempo change</sedcription>
+		<description>hidden control to hold rule for tempo change</description>
 		<label>$VAR[TempoRule]</label>
 		<visible>false</visible>		
 		</control>

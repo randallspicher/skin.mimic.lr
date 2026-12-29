@@ -10,7 +10,6 @@
          <!-- <texturefocus colordiffuse="FocusColor">osd/button_bg.png</texturefocus> -->
          <!-- <texturenofocus colordiffuse="22ffffff">osd/button_bg.png</texturenofocus> -->
          <font>IconLarge</font>
-         <scroll>false</scroll>
          <label>$VAR[Icon-Back]</label>
       </control>
    </include>
@@ -27,7 +26,6 @@
          <width>72</width>
          <height>64</height>
          <font>IconLarge</font>
-         <scroll>false</scroll>
          <onclick>Menu</onclick>
       </control>
    </include>
@@ -45,7 +43,6 @@
          <width>72</width>
          <height>64</height>
          <font>IconLarge</font>
-         <scroll>false</scroll>
          <onclick condition="Player.HasVideo">ActivateWindow(fullscreenvideo)</onclick>
          <onclick condition="Player.HasAudio">ActivateWindow(visualisation)</onclick>
       </control>
@@ -105,7 +102,6 @@
          <control type="grouplist">
             <left>20</left>
             <top>0</top>
-            <aligny>center</aligny>
             <width>1200</width>
             <height>60</height>
             <orientation>horizontal</orientation>
@@ -129,7 +125,7 @@
             <!-- <width>800</width> -->
             <!-- <align>left</align> -->
             <!-- <aligny>center</aligny> -->
-            <!-- <font>cirrus_30</font> -->
+            <!-- <font>font30</font> -->
             <!-- <textcolor>TitleTextColor</textcolor> -->
             <!-- <label>$INFO[Container.Content] : $VAR[ActualViewMode] : $INFO[Control.GetLabel(10102)]</label> -->
             <!-- <scroll>true</scroll> -->
@@ -139,7 +135,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>cirrus_30</font>
+               <font>font30</font>
                <textcolor>LabelTextColor</textcolor>
                <label>•</label>
                <scroll>false</scroll>
@@ -149,7 +145,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>cirrus_30</font>
+               <font>font30</font>
                <textcolor>TitleTextColor</textcolor>
                <label>$VAR[BreadcrumbsVar]</label>
                <scroll>false</scroll>
@@ -159,7 +155,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>cirrus_30</font>
+               <font>font30</font>
                <textcolor>TitleTextColor</textcolor>
                <label>$INFO[ListItem.Label]</label>
                <!-- 					<label2>$VAR[HeaderSubLabelInfoDialog]</label2> -->
@@ -169,7 +165,7 @@
             <!-- 					<width>auto</width> -->
             <!-- 					<align>left</align> -->
             <!-- 					<aligny>center</aligny> -->
-            <!-- 					<font>cirrus_30</font> -->
+            <!-- 					<font>font30</font> -->
             <!-- 					<textcolor>LabelTextColor</textcolor> -->
             <!-- 					<label>•</label> -->
             <!-- 					<scroll>false</scroll> -->
@@ -179,7 +175,7 @@
             <!-- 					<width>auto</width> -->
             <!-- 					<align>left</align> -->
             <!-- 					<aligny>center</aligny> -->
-            <!-- 					<font>cirrus_30</font> -->
+            <!-- 					<font>font30</font> -->
             <!-- 					<textcolor>AltTextColor</textcolor> -->
             <!-- 					<label>$VAR[HeaderSubLabelInfoDialog]</label> -->
             <!-- 				</control> -->
@@ -190,14 +186,13 @@
             <width>800</width>
             <height>60</height>
             <align>right</align>
-            <aligny>center</aligny>
             <orientation>horizontal</orientation>
             <itemgap>20</itemgap>
             <control type="label">
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>font31</font>
+               <!-- <font>font31</font> -->
                <textcolor>TitleTextColor</textcolor>
                <label>$INFO[System.Date]</label>
                <scroll>false</scroll>
@@ -206,7 +201,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>cirrus_30</font>
+               <font>font30</font>
                <textcolor>LabelTextColor</textcolor>
                <label>•</label>
                <scroll>false</scroll>
@@ -239,7 +234,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>font31</font>
+               <font>font30</font>
                <!-- <textcolor>Alert</textcolor> -->
                <label>[B][COLOR=Alert]!!![/COLOR][/B]</label>
                <visible>!Skin.HasSetting(HideTopbarWeather) + !String.IsEmpty(Window(weather).Property(Alerts.IsFetched))</visible>
@@ -248,7 +243,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>font31</font>
+               <font>font30</font>
                <textcolor>TitleTextColor</textcolor>
                <label>[B]$INFO[Weather.Temperature][/B]</label>
                <scroll>false</scroll>
@@ -258,7 +253,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>cirrus_30</font>
+               <font>font30</font>
                <textcolor>LabelTextColor</textcolor>
                <label>•</label>
                <scroll>false</scroll>
@@ -268,7 +263,7 @@
                <width>auto</width>
                <align>left</align>
                <aligny>center</aligny>
-               <font>font31</font>
+               <font>font30</font>
                <textcolor>TitleTextColor</textcolor>
                <label>$INFO[System.Time]</label>
                <scroll>false</scroll>
@@ -286,7 +281,7 @@
             <top>0</top>
             <height>40</height>
             <left>0</left>
-            <font>cirrus_30</font>
+            <font>font30</font>
             <textcolor>LabelTextColor</textcolor>
             <label>$VAR[HeaderSubLabelInfoDialog]</label>
          </control>
@@ -296,9 +291,9 @@
             <top>40</top>
             <height>40</height>
             <left>0</left>
-            <font>cirrus_30</font>
+            <font>font30</font>
             <textcolor>TitleTextColor</textcolor>
-            <label>$VAR[LibraryStatsVar]</label>
+            <label>$VAR[infoLine]</label>
          </control>
       </control>
       <!-- Now Playing info -->

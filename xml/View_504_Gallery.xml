@@ -143,31 +143,40 @@
 								<visible>!String.IsEmpty(ListItem.Art(fanart))</visible>
 								<width>1155</width>
 								<height>650</height>
-								<texture fallback="special://skin/backgrounds/default_bg.jpg" background="true" diffuse="diffuse/gallery.png">$INFO[ListItem.Art(fanart)]</texture>
+								<texture fallback="special://skin/backgrounds/default_bg.jpg" background="true" diffuse="diffuse/gallery.png">$VAR[Art1Image]</texture>
 								<aspectratio align="center" aligny="center" scalediffuse="false">keep</aspectratio>
 							</control>
 
+						<control type="image">
+							<visible>![Container.Content(images) | Container.Content(artists)]</visible>
+							<left>6</left>
+							<top>420</top>
+							<width>1155</width>
+							<height>168</height>
+							<aspectratio align="center">keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
+						</control>
+
 							<!-- If we have no fanart, then fallback to landscape -->
-							<control type="image">
+							<!-- <control type="image">
 								<visible>String.IsEmpty(ListItem.Art(fanart)) + !String.IsEmpty(ListItem.Art(landscape))</visible>
 								<width>1155</width>
 								<height>650</height>
 								<texture fallback="special://skin/backgrounds/default_bg.jpg" background="true" diffuse="diffuse/gallery.png">$INFO[ListItem.Art(landscape)]</texture>
 								<aspectratio align="center" aligny="center" scalediffuse="false">keep</aspectratio>
-							</control>
+							</control> -->
 
 							<!-- If we have no fanart or landscape, then fallback to thumb -->
-							<control type="image">
+							<!-- <control type="image">
 								<visible>String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))</visible>
 								<width>1155</width>
 								<height>650</height>
 								<texture fallback="special://skin/backgrounds/default_bg.jpg" background="true" diffuse="diffuse/gallery.png">$INFO[ListItem.Art(thumb)]</texture>
 								<aspectratio align="center" aligny="center" scalediffuse="false">keep</aspectratio>
-							</control>
+							</control> -->
 
 							<!-- show clearlogo, (unless we showed landscape, skip it then) -->
-							<control type="image">
-								<!-- if we have fanart, or did not have landscape, then show -->
+							<!-- <control type="image">
 								<visible>!String.IsEmpty(ListItem.Art(clearlogo))+ [!String.IsEmpty(ListItem.Art(fanart)) | String.IsEmpty(ListItem.Art(landscape))]</visible>
 								<left>6</left>
 								<top>420</top>
@@ -175,11 +184,10 @@
 								<height>168</height>
 								<aspectratio align="center">keep</aspectratio>
 								<texture background="true">$INFO[ListItem.Art(clearlogo)]</texture>
-							</control>
+							</control> -->
 
 							<!-- if we had no clearlog, fallback to logo -->
-							<control type="image">
-								<!-- if we have fanart, or did not have landscape, then show -->
+							<!-- <control type="image">
 								<visible>String.IsEmpty(ListItem.Art(clearlogo))+ [!String.IsEmpty(ListItem.Art(fanart)) | String.IsEmpty(ListItem.Art(landscape))]</visible>
 								<left>6</left>
 								<top>420</top>
@@ -188,7 +196,7 @@
 								<aspectratio align="center">keep</aspectratio>
 								<texture background="true">$INFO[ListItem.Art(logo)]</texture>
 							</control>
-
+ -->
 						</control>
 
 						<control type="image">

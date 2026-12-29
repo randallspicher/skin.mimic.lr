@@ -12,9 +12,9 @@
       <value condition="Skin.HasSetting(weatherfanart.multi)">/</value>
       <value>.jpg</value>
    </variable>
-   <variable name="WeatherFanArtSingleImage_Current">
-      <value>$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
-   </variable>
+   <!-- <variable name="WeatherFanArtSingleImage_Current"> -->
+      <!-- <value>$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value> -->
+   <!-- </variable> -->
    <variable name="GlobalBackgroundVar">
       <value condition="!String.IsEmpty(Container.ListItem.Art(fanart)) + !Skin.HasSetting(Disable.Fanart)">$INFO[Container.ListItem.Art(fanart)]</value>
       <value condition="!String.IsEmpty(Container.Art(set.fanart))">$INFO[Container.Art(set.fanart)]</value>
@@ -26,20 +26,38 @@
       <value condition="!String.IsEmpty(Skin.String(CustomBackground))">$INFO[Skin.String(CustomBackground)]</value>
       <value>$INFO[Window(home).Property(fakelabel)]</value>
    </variable>
-   <variable name="HomeBackgroundVar">
-      <value condition="!String.IsEmpty(Skin.String(CustomHomeSlideshow))">$INFO[Skin.String(CustomHomeSlideshow)]</value>
+
+<!-- <variable name="WeatherFanartPath">
+    <value condition="String.Contains(Skin.String(WeatherFanart.path),weatherfanart.single)">$INFO[Skin.String(WeatherFanart.path)]$INFO[Weather.FanartCode].jpg</value>
+    <value condition="!String.IsEmpty(Skin.String(WeatherFanart.path))">$INFO[Skin.String(WeatherFanart.path)]$INFO[Weather.FanartCode]/</value>
+    <value condition="System.HasAddon(resource.images.weatherfanart.multi)">resource://resource.images.weatherfanart.multi/$INFO[Weather.FanartCode]/</value>
+</variable> -->
+
+<variable name="WeatherFanartPath">
+    <!-- Multi-folder pack (returns directory path) -->
+    <value condition="!String.IsEmpty(Skin.String(WeatherFanart.path)) + String.Contains(Skin.String(WeatherFanart.path),weatherfanart.multi)">$INFO[Skin.String(WeatherFanart.path)]$INFO[Weather.FanartCode]/</value>
+    <!-- Single-image pack using auto-detected extension (.jpg or .png) -->
+    <value condition="!String.IsEmpty(Skin.String(WeatherFanart.path)) + !String.IsEmpty(Skin.String(WeatherFanart.ext))">$INFO[Skin.String(WeatherFanart.path)]$INFO[Weather.FanartCode]$INFO[Skin.String(WeatherFanart.ext)]</value>
+    <!-- Single-image pack fallback to .jpg if .ext is empty -->
+    <value condition="!String.IsEmpty(Skin.String(WeatherFanart.path))">$INFO[Skin.String(WeatherFanart.path)]$INFO[Weather.FanartCode].jpg</value>
+    <!-- Default fallback if no pack has been picked yet -->
+    <value condition="System.HasAddon(resource.images.weatherfanart.multi)">resource://resource.images.weatherfanart.multi/$INFO[Weather.FanartCode]/</value>
+</variable>
+
+   <!-- <variable name="HomeBackgroundVar"> -->
+      <!-- <value condition="!String.IsEmpty(Skin.String(CustomHomeSlideshow))">$INFO[Skin.String(CustomHomeSlideshow)]</value> -->
       <!-- Sub menu backgrounds -->
-      <value condition="String.IsEqual(Container(9010).ListItem.Property(background),weatherBackground)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
-      <value condition="String.IsEqual(Container(9010).ListItem.Property(background),playlistBackground)">$INFO[Container(9033).ListItem.Art(fanart)]</value>
-      <value condition="!String.IsEmpty(Container(9010).ListItem.Property(background))">$INFO[Container(9010).ListItem.Property(background)]</value>
+      <!-- <value condition="String.IsEqual(Container(9010).ListItem.Property(background),weatherBackground)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value> -->
+      <!-- <value condition="String.IsEqual(Container(9010).ListItem.Property(background),playlistBackground)">$INFO[Container(9033).ListItem.Art(fanart)]</value> -->
+      <!-- <value condition="!String.IsEmpty(Container(9010).ListItem.Property(background))">$INFO[Container(9010).ListItem.Property(background)]</value> -->
       <!-- Main menu backgrounds -->
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(background),weatherBackground)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(background),playlistBackground)">$INFO[Container(9034).ListItem.Art(fanart)]</value>
-      <value condition="!String.IsEmpty(Container(9000).ListItem.Property(background))">$INFO[Container(9000).ListItem.Property(background)]</value>
+      <!-- <value condition="String.IsEqual(Container(9000).ListItem.Property(background),weatherBackground)">$INFO[Skin.String(weatherfanart.path)]$INFO[Window(Weather).Property(Current.FanartCode)]$VAR[WeatherFanArtExtension]</value> -->
+      <!-- <value condition="String.IsEqual(Container(9000).ListItem.Property(background),playlistBackground)">$INFO[Container(9034).ListItem.Art(fanart)]</value> -->
+      <!-- <value condition="!String.IsEmpty(Container(9000).ListItem.Property(background))">$INFO[Container(9000).ListItem.Property(background)]</value> -->
       <!-- Custom background -->
-      <value condition="!String.IsEmpty(Skin.String(CustomBackground))">$INFO[Skin.String(CustomBackground)]</value>
-      <value>special://skin/backgrounds/default_bg.jpg</value>
-   </variable>
+      <!-- <value condition="!String.IsEmpty(Skin.String(CustomBackground))">$INFO[Skin.String(CustomBackground)]</value> -->
+      <!-- <value>special://skin/backgrounds/default_bg.jpg</value> -->
+   <!-- </variable> -->
    <variable name="FallbackBackgroundOnClickVar">
       <value condition="Container.Content(movies) | String.Contains(Container.FolderPath,library://video/movies/) | String.Contains(Container.FolderPath,videodb://movies/)">SetProperty(Mimic.Temp,Movies.Fallback,home)</value>
       <value condition="Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | String.Contains(Container.FolderPath,library://video/tvshows/) | String.Contains(Container.FolderPath,videodb://tvshows/)">SetProperty(Mimic.Temp,TVShows.Fallback,home)</value>
@@ -63,13 +81,13 @@
       <value condition="String.IsEqual(Skin.String(musicvis.background),albumwall)">$LOCALIZE[31068]</value>
       <value>$LOCALIZE[231]</value>
    </variable>
-   <variable name="VizBackgroundAspect">
-      <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),keep)">keep</value>
+   <!-- <variable name="VizBackgroundAspect"> -->
+      <!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),keep)">keep</value> -->
       <!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),stretch)">stretch</value> -->
-      <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),scale)">scale</value>
+      <!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),scale)">scale</value> -->
       <!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),center)">center</value> -->
-      <value>scale</value>
-   </variable>
+      <!-- <value>scale</value> -->
+   <!-- </variable> -->
    <variable name="VizBackgroundAspectLabel">
       <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),keep)">$LOCALIZE[31217]</value>
       <!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),stretch)">stretch</value> -->
@@ -77,17 +95,17 @@
       <!-- <value condition="String.IsEqual(Skin.String(musicvis.background_aspect),center)">center</value> -->
       <value>$LOCALIZE[31216]</value>
    </variable>
-   <variable name="BreadcrumbsInfoVar">
-      <value condition="String.IsEqual(ListItem.DBTYPE,episode)">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</value>
-      <value condition="String.IsEqual(ListItem.DBTYPE,artist) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
-      <value condition="String.IsEqual(ListItem.DBTYPE,album) + !String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value>
-      <value condition="String.IsEqual(ListItem.DBTYPE,song) + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.TrackNumber,,. ]$INFO[ListItem.Title]</value>
-      <value condition="!String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value>
-      <value condition="!String.IsEmpty(ListItem.Title) + Integer.IsGreaterThan(ListItem.TrackNumber,0)">$INFO[ListItem.TrackNumber,,. ]$INFO[ListItem.Title]</value>
-      <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value>
-      <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
-      <value>$INFO[ListItem.Label]</value>
-   </variable>
+   <!-- <variable name="BreadcrumbsInfoVar"> -->
+      <!-- <value condition="String.IsEqual(ListItem.DBTYPE,episode)">$INFO[ListItem.Season,,x]$INFO[ListItem.Episode,,. ]$INFO[ListItem.Title]</value> -->
+      <!-- <value condition="String.IsEqual(ListItem.DBTYPE,artist) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value> -->
+      <!-- <value condition="String.IsEqual(ListItem.DBTYPE,album) + !String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value> -->
+      <!-- <value condition="String.IsEqual(ListItem.DBTYPE,song) + !String.IsEmpty(ListItem.Title)">$INFO[ListItem.TrackNumber,,. ]$INFO[ListItem.Title]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Album)">$INFO[ListItem.Album]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Title) + Integer.IsGreaterThan(ListItem.TrackNumber,0)">$INFO[ListItem.TrackNumber,,. ]$INFO[ListItem.Title]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value> -->
+      <!-- <value>$INFO[ListItem.Label]</value> -->
+   <!-- </variable> -->
    <variable name="BreadcrumbsVar">
       <value condition="Window.IsActive(filemanager)">$LOCALIZE[7]</value>
       <value condition="Window.IsActive(weather)">$LOCALIZE[8]</value>
@@ -98,7 +116,7 @@
       <value condition="$EXP[GameSupport]">$LOCALIZE[10821]</value>
       <value condition="Container.Content(Movies)">Movies</value>
       <value condition="Container.Content(TVShows)">TV Shows</value>
-      <value condition="Window.IsActive(script-The Big Picture-main.xml)">$INFO[Container(100).ListItem.Property(album_title)]</value>
+      <!-- <value condition="Window.IsActive(script-The Big Picture-main.xml)">$INFO[Container(100).ListItem.Property(album_title)]</value> -->
       <value condition="Window.IsActive(addoninformation) + !Window.IsActive(textviewer)">$INFO[ListItem.AddonName]</value>
       <value condition="Window.IsActive(script-lazytv-BigScreenList.xml) | Window.IsActive(script-lazytv-main.xml)">$INFO[System.AddonTitle(script.lazytv)]</value>
       <value condition="Window.IsActive(script-Rom_Collection_Browser-main.xml)">$INFO[System.AddonTitle(service.rom.collection.browser)]</value>
@@ -116,9 +134,6 @@
       <value condition="!String.IsEmpty(Container.FolderName) + !Window.IsActive(movieinformation) + !Window.IsActive(DialogMusicInfo.xml)">$INFO[Container.FolderName]</value>
       <value condition="Window.IsActive(1119)">$LOCALIZE[24001]</value>
       <value condition="!Window.IsActive(movieinformation) + !Window.IsActive(DialogMusicInfo.xml)">$INFO[System.CurrentWindow]</value>
-   </variable>
-   <variable name="MediaFlagHeight">
-      <value>50</value>
    </variable>
    <!-- List Label Vars -->
    <variable name="ListMainLabelVar">
@@ -187,10 +202,10 @@
       <value condition="!String.IsEmpty(Container(50).ListItem.Art(poster))">$INFO[Container(50).ListItem.Art(poster)]</value>
       <value condition="!String.IsEmpty(Container(50).ListItem.Art(thumb))">$INFO[Container(50).ListItem.Art(thumb)]</value>
    </variable>
-   <variable name="VideoVersionFileVar">
-      <value condition="Control.HasFocus(50)">$INFO[Container(50).ListItem.FileNameAndPath]</value>
-      <value>$INFO[ListItem.FileNameAndPath]</value>
-   </variable>
+   <!-- <variable name="VideoVersionFileVar"> -->
+      <!-- <value condition="Control.HasFocus(50)">$INFO[Container(50).ListItem.FileNameAndPath]</value> -->
+      <!-- <value>$INFO[ListItem.FileNameAndPath]</value> -->
+   <!-- </variable> -->
    <variable name="ArtFanart">
       <value condition="ListItem.IsParentFolder">DefaultFolderBack.png</value>
       <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
@@ -207,14 +222,14 @@
       <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
       <value>$INFO[ListItem.Icon]</value>
    </variable>
-   <variable name="ArtThumb">
-      <value condition="ListItem.IsParentFolder">DefaultFolderBack.png</value>
-      <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
-      <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
-      <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
-      <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
-      <value>$INFO[ListItem.Icon]</value>
-   </variable>
+   <!-- <variable name="ArtThumb"> -->
+      <!-- <value condition="ListItem.IsParentFolder">DefaultFolderBack.png</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value> -->
+      <!-- <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value> -->
+      <!-- <value>$INFO[ListItem.Icon]</value> -->
+   <!-- </variable> -->
 
    <variable name="WidgetArtImage">
       <value condition="String.IsEqual(Control.GetLabel(10104),poster)">$VAR[ArtPoster]</value>
@@ -244,18 +259,18 @@
       <value condition="String.IsEqual(ListItem.Property(TotalEpisodes),1)">$LOCALIZE[20359]</value>
       <value>$LOCALIZE[20360]</value>
    </variable>
-   <variable name="OneOrMoreSeasonsExtVar">
-      <value condition="String.IsEqual(Window.Property(TotalSeasons),1)">$LOCALIZE[20373]</value>
-      <value>$LOCALIZE[33054]</value>
-   </variable>
-   <variable name="OneOrMoreEpisodesExtVar">
-      <value condition="String.IsEqual(Window.Property(TotalEpisodes),1)">$LOCALIZE[20359]</value>
-      <value>$LOCALIZE[20360]</value>
-   </variable>
+   <!-- <variable name="OneOrMoreSeasonsExtVar"> -->
+      <!-- <value condition="String.IsEqual(Window.Property(TotalSeasons),1)">$LOCALIZE[20373]</value> -->
+      <!-- <value>$LOCALIZE[33054]</value> -->
+   <!-- </variable> -->
+   <!-- <variable name="OneOrMoreEpisodesExtVar"> -->
+      <!-- <value condition="String.IsEqual(Window.Property(TotalEpisodes),1)">$LOCALIZE[20359]</value> -->
+      <!-- <value>$LOCALIZE[20360]</value> -->
+   <!-- </variable> -->
    <variable name="VideoInfoPlotVar">
       <value condition="Skin.HasSetting(VideoInfoPlotToggle) + !String.IsEmpty(ListItem.PlotOutline)">$INFO[ListItem.PlotOutline]</value>
       <value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
-      <value>$LOCALIZE[15063]</value>
+      <!-- <value>$LOCALIZE[15063]</value> -->
    </variable>
    <variable name="VideoPlotVar">
       <value condition="Container.Content(seasons) | String.IsEqual(ListItem.DBTYPE,season)">$INFO[Container.ShowPlot]</value>
@@ -365,7 +380,7 @@
       <value condition="String.IsEqual(ListItem.FileExtension,dff)">dsd</value>
       <value condition="String.IsEqual(ListItem.FileExtension,mlp)">mlp</value>
    </variable>
-   <variable name="VideoPlayerSourceFlagVar">
+   <!-- <variable name="VideoPlayerSourceFlagVar">
       <value condition="[String.Contains(Player.Filenameandpath,PDTV)
 		| String.Contains(Player.Filenameandpath,sdtv)]">sdtv</value>
       <value condition="String.Contains(Player.Filenameandpath,hdtv)">hdtv</value>
@@ -384,10 +399,10 @@
       <value condition="String.Contains(Player.Filenameandpath,web-rip)">webdl</value>
       <value condition="String.Contains(Player.Filenameandpath,webrip)">webdl</value>
       <value condition="String.Contains(Player.Filenameandpath,dvd)
-		| String.Contains(Player.Filenameandpath,.iso,Right)
-		| String.Contains(Player.Filenameandpath,.ifo,Right)">dvd</value>
+		| String.EndsWith(Player.Filenameandpath,.iso)
+		| String.EndsWith(Player.Filenameandpath,.ifo)">dvd</value>
       <value condition="String.Contains(Player.Filenameandpath,vhs)">vhs</value>
-   </variable>
+   </variable> -->
    <variable name="AudioPlayerSourceFlagVar">
       <value condition="String.Contains(MusicPlayer.Album,bidule)">upmix</value>
       <value condition="String.Contains(MusicPlayer.Album,qsxt)">upmix</value>
@@ -455,8 +470,9 @@
       <value condition="String.Contains(Player.Filenameandpath,web-rip)">webdl</value>
       <value condition="String.Contains(Player.Filenameandpath,webrip)">webdl</value>
       <value condition="String.Contains(Player.Filenameandpath,dvd)
-		| String.Contains(Player.Filenameandpath,.iso,Right)
-		| String.Contains(Player.Filenameandpath,.ifo,Right)">dvd</value>
+		| String.EndsWith(Player.Filenameandpath,.iso)
+		| String.EndsWith(Player.Filenameandpath,.ifo)">dvd</value>
+
       <value condition="String.Contains(Player.Filenameandpath,vhs)">vhs</value>
    </variable>
    <variable name="ArtBanner">
@@ -485,24 +501,24 @@
    </variable>
    <variable name="SeekLabelVar">
       <value condition="Player.Paused + !Player.Caching">$LOCALIZE[112]</value>
-      <value condition="Player.Playing + !Player.Seeking + !Player.DisplayAfterSeek
+      <value condition="Player.Playing + !Player.Seeking + !Player.HasPerformedSeek(3)
 	  | [Player.Paused + !Player.Caching]">$INFO[System.Time]$INFO[Player.FinishTime, - ,]</value>
       <value condition="[Player.Paused + Player.Caching] + !Player.Seeking
-	  + !Player.DisplayAfterSeek">$INFO[Player.CacheLevel,$LOCALIZE[15107] ,%]</value>
+	  + !Player.HasPerformedSeek(3)">$INFO[Player.CacheLevel,$LOCALIZE[15107] ,%]</value>
       <value condition="!String.IsEmpty(Player.SeekStepSize) + ![Player.Forwarding
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekStepSize]</value>
-      <value condition="Player.DisplayAfterSeek + ![Player.Forwarding
+      <value condition="Player.HasPerformedSeek(3) + ![Player.Forwarding
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekOffset]</value>
-      <value condition="!Player.DisplayAfterSeek + Player.Seeking">$LOCALIZE[31046]</value>
+      <value condition="!Player.HasPerformedSeek(3) + Player.Seeking">$LOCALIZE[31046]</value>
    </variable>
    <variable name="MusicSeekLabelVar">
-      <value condition="Player.Playing + !Player.Seeking + !Player.DisplayAfterSeek">$INFO[System.Time]</value>
+      <value condition="Player.Playing + !Player.Seeking + !Player.HasPerformedSeek(3)">$INFO[System.Time]</value>
       <value condition="Player.Paused + !Player.Caching">$LOCALIZE[112]</value>
       <value condition="!String.IsEmpty(Player.SeekStepSize) + ![Player.Forwarding
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekStepSize]</value>
-      <value condition="Player.DisplayAfterSeek + ![Player.Forwarding
+      <value condition="Player.HasPerformedSeek(3) + ![Player.Forwarding
 	  | Player.Rewinding]">$LOCALIZE[31046] $INFO[Player.SeekOffset]</value>
-      <value condition="!Player.DisplayAfterSeek + Player.Seeking">$LOCALIZE[31046]</value>
+      <value condition="!Player.HasPerformedSeek(3) + Player.Seeking">$LOCALIZE[31046]</value>
    </variable>
    <variable name="VideoPlayerForwardRewindVar">
       <value condition="Player.Forwarding2x | Player.Rewinding2x">2x</value>
@@ -654,7 +670,7 @@
       <value condition="String.Contains(ListItem.mpaa,Australia:R)">flags/mpaa/australia_R.png</value>
       <value>$INFO[ListItem.MPAA,flags/mpaa/,.png]</value>
    </variable>
-   <variable name="VideoRatingFlagVar">
+   <!-- <variable name="VideoRatingFlagVar">
       <value condition="String.Contains(VideoPlayer.mpaa,US:G)
 	  | String.Contains(VideoPlayer.mpaa,USA:G)
 	  | String.Contains(VideoPlayer.mpaa,Rated G)">flags/mpaa/G.png</value>
@@ -734,12 +750,13 @@
       <value condition="String.Contains(VideoPlayer.mpaa,Australia:R)">flags/mpaa/australia_R.png</value>
       <value>$INFO[VideoPlayer.MPAA,flags/mpaa/,.png]</value>
    </variable>
+-->
    <variable name="VizArtistInfoVar">
       <value condition="Skin.HasSetting(Enable.VizInfo)">$LOCALIZE[31106]</value>
       <value condition="Skin.HasSetting(Enable.VizPersistent)">$LOCALIZE[31107]</value>
       <value>$LOCALIZE[1223]</value>
-   </variable>
-   <variable name="NowPlayingArtThumb">
+   </variable> 
+   <!-- <variable name="NowPlayingArtThumb">
       <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Window(weather).Property(Current.FanartCode))">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</value>
       <value condition="[VideoPlayer.Content(movies) | VideoPlayer.Content(musicvideos)] + !String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
       <value condition="VideoPlayer.Content(episodes) + !String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
@@ -750,8 +767,8 @@
       <value condition="[Player.Playing | Player.HasVideo | Player.HasAudio] + String.IsEmpty(Player.Art(thumb))">DefaultVideo.png</value>
       <value condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">DefaultAddonNone.png</value>
       <value>DefaultIconClock.png</value>
-   </variable>
-   <variable name="HomeNowPlayingArtThumb">
+   </variable> -->
+   <!-- <variable name="HomeNowPlayingArtThumb">
       <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Window(weather).Property(Current.FanartCode))">$VAR[WeatherIconVar]$INFO[Window(weather).Property(Current.FanartCode)]$VAR[WeatherIconExtVar]</value>
       <value condition="[VideoPlayer.Content(movies) | VideoPlayer.Content(musicvideos)] + !String.IsEmpty(Player.Art(poster))">$INFO[Player.Art(poster)]</value>
       <value condition="VideoPlayer.Content(episodes) + !String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
@@ -762,7 +779,7 @@
       <value condition="[Player.Playing | Player.HasVideo | Player.HasAudio] + String.IsEmpty(Player.Art(thumb))">DefaultVideo.png</value>
       <value condition="!String.IsEmpty(Weather.Plugin) + !Weather.IsFetched">DefaultAddonNone.png</value>
       <value>DefaultIconClock.png</value>
-   </variable>
+   </variable> -->
    <variable name="SortDirection">
       <value condition="Container.SortDirection(Ascending)">$LOCALIZE[31050]</value>
       <value condition="Container.SortDirection(Descending)">$LOCALIZE[31051]</value>
@@ -813,7 +830,7 @@
       <value condition="Window.IsVisible(script-globalsearch-infodialog.xml)">DefaultAddonInfoProvider.png</value>
       <value condition="Window.IsVisible(script-script.extendedinfo-DialogInfo.xml)">DefaultAddonInfoProvider.png</value>
       <value condition="Window.IsVisible(script-script.extendedinfo-DialogVideoInfo.xml)">DefaultAddonInfoProvider.png</value>
-      <value condition="Window.IsActive(script-The Big Picture-main.xml)">$INFO[System.AddonIcon(script.image.bigpictures)]</value>
+      <!-- <value condition="Window.IsActive(script-The Big Picture-main.xml)">$INFO[System.AddonIcon(script.image.bigpictures)]</value> -->
       <value condition="Window.IsVisible(favouritesbrowser)">DefaultIconFavourite.png</value>
       <value condition="Window.IsVisible(script-Rom_Collection_Browser-main.xml)">DefaultProgram.png</value>
       <value condition="Window.IsVisible(script-script.extendedinfo-VideoList.xml)">DefaultMovies.png</value>
@@ -872,7 +889,7 @@
       <value condition="String.IsEqual(ListItem.DBTYPE,song)">$INFO[ListItem.Artist]$INFO[ListItem.Album, • ]</value>
       <!-- <value>$LOCALIZE[14116]</value> -->
    </variable>
-   <variable name="HeaderSubLabel">
+   <!-- <variable name="HeaderSubLabel">
       <value condition="Window.IsActive(script-script.extendedinfo-DialogInfo.xml) + !String.IsEmpty(Window.Property(AlsoKnownAs))">$INFO[Window.Property(AlsoKnownAs)]</value>
       <value condition="Window.IsActive(script-script.extendedinfo-DialogInfo.xml) + String.IsEmpty(Window.Property(AlsoKnownAs))">$LOCALIZE[14116]</value>
       <value condition="Window.IsActive(script-script.extendedinfo-DialogVideoInfo.xml) + !String.IsEmpty(Window.Property(tagline))">$INFO[Window.Property(tagline)]</value>
@@ -925,7 +942,7 @@
       <value condition="Window.IsActive(home)">$VAR[LibraryStatsVar]</value>
       <value condition="!Window.IsActive(movieinformation) + !Window.IsActive(DialogMusicInfo.xml) + !Window.IsActive(script-script.extendedinfo-DialogInfo.xml)">$INFO[Container.CurrentItem,, $LOCALIZE[1443] ]$INFO[Container.NumItems,, $LOCALIZE[31025]]</value>
       <value>$LOCALIZE[14116]</value>
-   </variable>
+   </variable> -->
    <variable name="ListIcon">
       <value condition="Container.Content(studios)">$INFO[ListItem.Label,resource://resource.images.studios.squarehd/,.jpg]</value>
       <value condition="Container.Content(playlists)">DefaultPlaylist.png</value>
@@ -959,40 +976,40 @@
       <!-- <value condition="[Player.Playing | Player.HasAudio | Player.HasVideo] + [!Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml)
 			| Window.IsVisible(favouritesbrowser)]">$INFO[Player.Title]</value> -->
    </variable>
-   <variable name="TopbarNowPlayingArtist">
-      <!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumber]</value> -->
-      <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumber]</value>
+   <!-- <variable name="TopbarNowPlayingArtist"> -->
+      <!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumberLabel]</value> -->
+      <!-- <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumberLabel]</value> -->
       <!-- <value condition="VideoPlayer.Content(episodes) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Premiered]</value> -->
-      <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Premiered]</value>
+      <!-- <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Premiered]</value> -->
       <!-- <value condition="VideoPlayer.Content(movies) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Year]</value> -->
-      <value condition="VideoPlayer.Content(movies) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Year]</value>
+      <!-- <value condition="VideoPlayer.Content(movies) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Year]</value> -->
       <!-- <value condition="VideoPlayer.Content(musicvideos) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Artist]</value> -->
-      <value condition="VideoPlayer.Content(musicvideos) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Artist]</value>
+      <!-- <value condition="VideoPlayer.Content(musicvideos) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Artist]</value> -->
       <!-- <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml)
 			| Window.IsVisible(favouritesbrowser)]">$INFO[MusicPlayer.Artist]</value> -->
-      <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[MusicPlayer.Artist]</value>
+      <!-- <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[MusicPlayer.Artist]</value> -->
       <!-- <value condition="!String.IsEmpty(Player.Title) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Player.Time]</value> -->
-      <value condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Time]</value>
-   </variable>
-   <variable name="TopbarNowPlayingAlbum">
+      <!-- <value condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Time]</value> -->
+   <!-- </variable>  -->
+   <!-- <variable name="TopbarNowPlayingAlbum"> -->
       <!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelName]</value> -->
-      <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelName]</value>
+      <!-- <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelName]</value> -->
       <!-- <value condition="VideoPlayer.Content(episodes) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.TvShowTitle]</value> -->
-      <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.TvShowTitle]</value>
+      <!-- <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.TvShowTitle]</value> -->
       <!-- <value condition="VideoPlayer.Content(movies) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Genre]</value> -->
-      <value condition="VideoPlayer.Content(movies) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Genre]</value>
+      <!-- <value condition="VideoPlayer.Content(movies) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Genre]</value> -->
       <!-- <value condition="VideoPlayer.Content(musicvideos) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]"></value> -->
-      <value condition="VideoPlayer.Content(musicvideos) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]"></value>
+      <!-- <value condition="VideoPlayer.Content(musicvideos) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]"></value> -->
       <!-- <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml)
 			| Window.IsVisible(favouritesbrowser)]">$INFO[MusicPlayer.Album]</value> -->
-      <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[MusicPlayer.Album]</value>
+      <!-- <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[MusicPlayer.Album]</value> -->
       <!-- <value condition="!String.IsEmpty(Player.Title) + [ Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Player.Duration]</value> -->
-      <value condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Duration]</value>
-   </variable>
+      <!-- <value condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Duration]</value> -->
+   <!-- </variable> -->
    <variable name="TopbarNowPlayingArtistAlbum">
-      <!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumber,,:
+      <!-- <value condition="VideoPlayer.Content(livetv) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumberLabel,,:
 			]$INFO[VideoPlayer.ChannelName]</value> -->
-      <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumber,,: ]$INFO[VideoPlayer.ChannelName]</value>
+      <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumberLabel,,: ]$INFO[VideoPlayer.ChannelName]</value>
       <!-- <value condition="VideoPlayer.Content(episodes) + [Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Premiered,,
 			• ]$INFO[VideoPlayer.TvShowTitle]</value> -->
       <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Premiered,, • ]$INFO[VideoPlayer.TvShowTitle]</value>
@@ -1008,19 +1025,21 @@
 			/ $INFO[Player.Duration]</value> -->
       <value condition="!String.IsEmpty(Player.Title) + [!Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Time] / $INFO[Player.Duration]</value>
    </variable>
-   <variable name="TopbarFadeLabel1">
+
+   <!-- <variable name="TopbarFadeLabel1">
       <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode,X,. ]$INFO[Player.Title]</value>
       <value condition="VideoPlayer.Content(episodes) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Season]$INFO[VideoPlayer.Episode,X,. ]$INFO[Player.Title]</value>
       <value condition="[Player.Playing | Player.HasAudio | Player.HasVideo] + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Title]</value>
       <value condition="[Player.Playing | Player.HasAudio | Player.HasVideo] + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Player.Title]</value>
-      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !IsEmpty(Weather.Plugin) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Weather.Temperature,, • ][LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + IsEmpty(Weather.Plugin) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">[LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !IsEmpty(Weather.Plugin) + Window.IsVisible(extendedprogressdialog) +  [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Weather.Temperature,, • ][LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + IsEmpty(Weather.Plugin) + Window.IsVisible(extendedprogressdialog) +  [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">[LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
-   </variable>
-   <variable name="TopbarFadeLabel2">
-      <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumber,,: ]$INFO[VideoPlayer.ChannelName]</value>
-      <value condition="VideoPlayer.Content(livetv) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumber,,: ]$INFO[VideoPlayer.ChannelName]</value>
+      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Weather.Plugin) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[Weather.Temperature,, • ][LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
+      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + String.IsEmpty(Weather.Plugin) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">[LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
+      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + !String.IsEmpty(Weather.Plugin) + Window.IsVisible(extendedprogressdialog) +  [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Weather.Temperature,, • ][LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
+      <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + String.IsEmpty(Weather.Plugin) + Window.IsVisible(extendedprogressdialog) +  [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">[LOWERCASE]$INFO[System.Time][/LOWERCASE]</value>
+   </variable> -->
+
+   <!-- <variable name="TopbarFadeLabel2">
+      <value condition="VideoPlayer.Content(livetv) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.ChannelNumberLabel,,: ]$INFO[VideoPlayer.ChannelName]</value>
+      <value condition="VideoPlayer.Content(livetv) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.ChannelNumberLabel,,: ]$INFO[VideoPlayer.ChannelName]</value>
       <value condition="VideoPlayer.Content(episodes) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Premiered,, • ]$INFO[VideoPlayer.TvShowTitle]</value>
       <value condition="VideoPlayer.Content(episodes) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[VideoPlayer.Premiered,, • ]$INFO[VideoPlayer.TvShowTitle]</value>
       <value condition="VideoPlayer.Content(movies) + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre, • ]</value>
@@ -1033,34 +1052,34 @@
       <value condition="!String.IsEmpty(Player.Title) + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[Player.Time] / $INFO[Player.Duration]</value>
       <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + [!Window.IsVisible(extendedprogressdialog) | Window.IsVisible(script-globalsearch-main.xml) | Window.IsVisible(script-globalsearch-infodialog.xml) | Window.IsVisible(favouritesbrowser)]">$INFO[System.Date]</value>
       <value condition="![Player.Playing | Player.HasAudio | Player.HasVideo] + Window.IsVisible(extendedprogressdialog) + [Window.IsVisible(addoninformation) | Window.IsVisible(movieinformation) | Window.IsVisible(musicinformation) | Window.IsVisible(songinformation)]">$INFO[System.Date]</value>
-   </variable>
+   </variable>-->
    <variable name="AddonDisclaimer">
       <value condition="!String.IsEmpty(ListItem.AddonDisclaimer)">[COLOR=LabelTextColor]$LOCALIZE[24052]: [/COLOR][CR]$INFO[ListItem.AddonDisclaimer]</value>
    </variable>
    <variable name="AddonNews">
       <value condition="!String.IsEmpty(ListItem.AddonNews)">[COLOR=LabelTextColor]$LOCALIZE[24054]: [/COLOR][CR]$INFO[ListItem.AddonNews][CR]</value>
    </variable>
-   <variable name="LibraryStatsVar">
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31097])">$LOCALIZE[20342]: $INFO[Window(Home).Property(Movies.Count)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(Movies.Watched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(Movies.UnWatched)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31098])">$LOCALIZE[20343]: $INFO[Window(Home).Property(TVShows.Count)] • $LOCALIZE[20360]: $INFO[Window(Home).Property(Episodes.Count)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(Episodes.UnWatched)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31099])">$LOCALIZE[133]: $INFO[Window(Home).Property(Music.ArtistsCount)] • $LOCALIZE[132]: $INFO[Window(Home).Property(Music.AlbumsCount)] • $LOCALIZE[134]: $INFO[Window(Home).Property(Music.SongsCount)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31058]) + PVR.IsRecording">$LOCALIZE[19158]: $INFO[PVR.NowRecordingDateTime] • $INFO[PVR.NowRecordingTitle] ($INFO[PVR.NowRecordingChannel])</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31058]) + PVR.HasNonRecordingTimer">$LOCALIZE[19157]: $INFO[PVR.NextRecordingDateTime] • $LOCALIZE[19029]: $INFO[PVR.NextRecordingTitle] ($INFO[PVR.NextRecordingChannel])</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31058])">$LOCALIZE[19019]: $INFO[Pvr.BackendChannels] • $LOCALIZE[19163]: $INFO[Pvr.BackendRecordings]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[20088])+Window(weather).Property(Current.FeelsLike)">$INFO[Window(weather).Property(Location)]: $INFO[Window(weather).Property(Current.Condition)], $LOCALIZE[402] $INFO[Window(weather).Property(Current.FeelsLike)]$INFO[System.TemperatureUnits]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[20088])+!Window(weather).Property(Current.FeelsLike)">$INFO[Window(weather).Property(Location)]: $INFO[Window(weather).Property(Current.Condition)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31082])">$LOCALIZE[20389]: $INFO[Window(Home).Property(MusicVideos.Count)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(MusicVideos.Watched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(MusicVideos.UnWatched)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[130])">$LOCALIZE[31309] $INFO[System.memory(used.percent)] • $LOCALIZE[13271] $INFO[System.CPUUsage]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31130])">$LOCALIZE[20342]: $INFO[Window(Home).Property(PlaylistCount)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(PlaylistWatched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(PlaylistUnWatched)] • $LOCALIZE[575]: $INFO[Window(Home).Property(PlaylistInProgress)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31131])">$LOCALIZE[20343]: $INFO[Window(Home).Property(PlaylistTVShowCount)] • $LOCALIZE[20360]: $INFO[Window(Home).Property(PlaylistEpisodes)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(PlaylistEpisodesUnWatched)]</value>
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(InfoLine),$LOCALIZE[31132])">$LOCALIZE[20389]: $INFO[Window(Home).Property(PlaylistCount)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(PlaylistWatched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(PlaylistUnWatched)] • $LOCALIZE[575]: $INFO[Window(Home).Property(PlaylistInProgress)]</value>
+   <variable name="infoLine">
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_movies)">Movies: $INFO[Window(Home).Property(Movies.Count)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(Movies.Watched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(Movies.UnWatched)]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_tvshows)">$LOCALIZE[20343]: $INFO[Window(Home).Property(TVShows.Count)] • $LOCALIZE[20360]: $INFO[Window(Home).Property(Episodes.Count)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(Episodes.UnWatched)]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_music)">$LOCALIZE[133]: $INFO[Window(Home).Property(Music.ArtistsCount)] • $LOCALIZE[132]: $INFO[Window(Home).Property(Music.AlbumsCount)] • $LOCALIZE[134]: $INFO[Window(Home).Property(Music.SongsCount)]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_pvr) + PVR.IsRecording">$LOCALIZE[19158]: $INFO[PVR.NowRecordingDateTime] • $INFO[PVR.NowRecordingTitle] ($INFO[PVR.NowRecordingChannel])</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_pvr) + PVR.HasNonRecordingTimer">$LOCALIZE[19157]: $INFO[PVR.NextRecordingDateTime] • $LOCALIZE[19029]: $INFO[PVR.NextRecordingTitle] ($INFO[PVR.NextRecordingChannel])</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_pvr)">$LOCALIZE[19019]: $INFO[Pvr.BackendChannels] • $LOCALIZE[19163]: $INFO[Pvr.BackendRecordings]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_weather)+Window(weather).Property(Current.FeelsLike)">$INFO[Window(weather).Property(Location)]: $INFO[Window(weather).Property(Current.Condition)], $LOCALIZE[31407] $INFO[Window(weather).Property(Current.FeelsLike)]$INFO[System.TemperatureUnits]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_weather)+!Window(weather).Property(Current.FeelsLike)">$INFO[Window(weather).Property(Location)]: $INFO[Window(weather).Property(Current.Condition)]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_musicvideos)">$LOCALIZE[20389]: $INFO[Window(Home).Property(MusicVideos.Count)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(MusicVideos.Watched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(MusicVideos.UnWatched)]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),info_system)">$LOCALIZE[31309] $INFO[System.memory(used.percent)] • $LOCALIZE[13271] $INFO[System.CPUUsage]</value>
+      <!-- <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),$LOCALIZE[31130])">$LOCALIZE[20342]: $INFO[Window(Home).Property(PlaylistCount)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(PlaylistWatched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(PlaylistUnWatched)] • $LOCALIZE[575]: $INFO[Window(Home).Property(PlaylistInProgress)]</value> -->
+      <!-- <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),$LOCALIZE[31131])">$LOCALIZE[20343]: $INFO[Window(Home).Property(PlaylistTVShowCount)] • $LOCALIZE[20360]: $INFO[Window(Home).Property(PlaylistEpisodes)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(PlaylistEpisodesUnWatched)]</value> -->
+      <!-- <value condition="String.IsEqual(Container(9000).ListItem.Property(infoLine),$LOCALIZE[31132])">$LOCALIZE[20389]: $INFO[Window(Home).Property(PlaylistCount)] • $LOCALIZE[16102]: $INFO[Window(Home).Property(PlaylistWatched)] • $LOCALIZE[16101]: $INFO[Window(Home).Property(PlaylistUnWatched)] • $LOCALIZE[575]: $INFO[Window(Home).Property(PlaylistInProgress)]</value> -->
       <!-- 		<value>$INFO[Container(9000).ListItem.Label]</value> -->
    </variable>
-   <variable name="WidgetNameLabelVar">
+   <!-- <variable name="WidgetNameLabelVar">
       <value condition="!String.IsEqual(Container(9000).ListItem.Property(widgetName),weather)">$INFO[Container(9000).ListItem.Property(widgetName)]</value>
       <value condition="String.IsEqual(Container(9000).ListItem.Property(widgetName),weather) + !Weather.IsFetched">$LOCALIZE[31909]</value>
       <value condition="String.IsEqual(Container(9000).ListItem.Property(widgetName),weather) + Weather.IsFetched">$INFO[Window(Weather).Property(WeatherProvider)]</value>
-   </variable>
+   </variable> -->
    <variable name="Settings.Viewmode">
       <value condition="Skin.HasSetting(Enable.SettingsPanelView)">$LOCALIZE[21371]</value>
       <value condition="!Skin.HasSetting(Enable.SettingsPanelView)">$LOCALIZE[535]</value>
@@ -1077,18 +1096,16 @@
       <value condition="[String.IsEqual(ListItem.DBTYPE,album) | String.IsEqual(ListItem.DBTYPE,song)] + String.IsEmpty(ListItem.Property(Album_Description))">$LOCALIZE[414]</value>
       <value>$LOCALIZE[547]</value>
    </variable>
-   <variable name="MusicInfoYoutubePath">
-      <!-- <value condition="System.HasAddon(script.extendedinfo) +String.IsEqual(ListItem.DBTYPE,artist)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.Artist]
-			$LOCALIZE[2]</value> -->
-      <value condition="System.HasAddon(script.extendedinfo) +String.IsEqual(ListItem.DBTYPE,album)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.Artist] $ESCINFO[ListItem.Label] $LOCALIZE[558]</value>
-      <value condition="System.HasAddon(script.extendedinfo) +String.IsEqual(ListItem.DBTYPE,song)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.Artist] $ESCINFO[ListItem.Title]</value>
-   </variable>
-   <variable name="VideoInfoYoutubePath">
-      <value condition="System.HasAddon(script.extendedinfo) + String.IsEqual(ListItem.DBTYPE,movie)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.Title] $LOCALIZE[20338] $LOCALIZE[20410]</value>
-      <value condition="System.HasAddon(script.extendedinfo) + String.IsEqual(ListItem.DBTYPE,tvshow)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.Title] $LOCALIZE[20364]</value>
-      <value condition="System.HasAddon(script.extendedinfo) + String.IsEqual(ListItem.DBTYPE,episode)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.TVShowTitle] $LOCALIZE[20364]</value>
-      <value condition="System.HasAddon(script.extendedinfo)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$ESCINFO[ListItem.Label]</value>
-   </variable>
+   <!-- <variable name="MusicInfoYoutubePath">
+      <value condition="System.HasAddon(script.extendedinfo) +String.IsEqual(ListItem.DBTYPE,album)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$INFO[ListItem.Artist] $INFO[ListItem.Label] $LOCALIZE[558]</value>
+      <value condition="System.HasAddon(script.extendedinfo) +String.IsEqual(ListItem.DBTYPE,song)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$INFO[ListItem.Artist] $INFO[ListItem.Title]</value>
+   </variable> -->
+   <!-- <variable name="VideoInfoYoutubePath">
+      <value condition="System.HasAddon(script.extendedinfo) + String.IsEqual(ListItem.DBTYPE,movie)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$INFO[ListItem.Title] $LOCALIZE[20338] $LOCALIZE[20410]</value>
+      <value condition="System.HasAddon(script.extendedinfo) + String.IsEqual(ListItem.DBTYPE,tvshow)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$INFO[ListItem.Title] $LOCALIZE[20364]</value>
+      <value condition="System.HasAddon(script.extendedinfo) + String.IsEqual(ListItem.DBTYPE,episode)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$INFO[ListItem.TVShowTitle] $LOCALIZE[20364]</value>
+      <value condition="System.HasAddon(script.extendedinfo)">plugin://script.extendedinfo?info=youtubesearchvideos&amp;&amp;id=$INFO[ListItem.Label]</value>
+   </variable> -->
    <variable name="StarRatingVar">
       <value condition="!String.IsEmpty(ListItem.UserRating) + Integer.IsLessOrEqual(ListItem.UserRating,0)">starrating/0.png</value>
       <value condition="!String.IsEmpty(ListItem.UserRating) + Integer.IsEqual(ListItem.UserRating,1)">starrating/1.png</value>
@@ -1162,7 +1179,7 @@
    </variable>
    <variable name="AdvancedLauncherPlotVar">
       <value condition="!String.IsEmpty(ListItem.Plot)">$INFO[ListItem.Plot]</value>
-      <value>$LOCALIZE[15063].</value>
+      <!-- <value>$LOCALIZE[15063].</value> -->
    </variable>
    <variable name="MenuOrientationVar">
       <value condition="Skin.HasSetting(Enable.HorizontalMenu)">Horizontal</value>
@@ -1187,7 +1204,7 @@
       <value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),musicvideos) + !Library.HasContent(MusicVideos)">$LOCALIZE[31273]</value>
       <!--<value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),favorites) + !Integer.IsGreater(Window(favouritesbrowser).Container(450).NumItems,0)">No favourites
 			found. You can add any item from media views to this list by using the context menu.</value> -->
-      <value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),weather) + IsEmpty(Weather.Plugin)">$LOCALIZE[31274]</value>
+      <value condition="String.IsEqual(Container(9000).ListItem.Property(defaultID),weather) + String.IsEmpty(Weather.Plugin)">$LOCALIZE[31274]</value>
    </variable>
    <variable name="CommonBackgroundOverlay">
       <value condition="!String.IsEmpty(Skin.String(CustomOverlay))">$INFO[Skin.String(CustomOverlay)]</value>
@@ -1245,10 +1262,10 @@
       <value condition="Control.IsVisible(909) + Skin.HasSetting(Sauna2ndTitles)">$LOCALIZE[31323]</value>
       <value>$LOCALIZE[20445]</value>
    </variable>
-   <variable name="MovementLabelVar">
+   <!-- <variable name="MovementLabelVar">
       <value condition="!Skin.HasSetting(SaunaVertical)">Horizontal</value>
       <value condition="Skin.HasSetting(SaunaVertical)">Vertical</value>
-   </variable>
+   </variable> -->
    <variable name="ActualViewMode">
       <!-- <value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[19032])">PVR Guide List</value> -->
       <value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[535])">List</value>
@@ -1275,9 +1292,9 @@
       <value condition="String.IsEqual(Container.Viewmode,$LOCALIZE[31302])">Sauna</value>
       <value>List</value>
    </variable>
-   <variable name="DbType">
+   <!-- <variable name="DbType">
       <value>$INFO[ListItem.DBTYPE]</value>
-   </variable>
+   </variable> -->
    <variable name="Art1Setting">
       <!-- genre and tags are special -->
       <value condition="Container.Content(tags) | Container.Content(genres)
@@ -1309,10 +1326,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),List)">$INFO[Skin.String(List.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.sets.Art1)]</value>
@@ -1323,10 +1340,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Wall)">$INFO[Skin.String(Wall.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.sets.Art1)]</value>
@@ -1337,10 +1354,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),LowList)">$INFO[Skin.String(LowList.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.sets.Art1)]</value>
@@ -1351,10 +1368,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Episode)">$INFO[Skin.String(Episode.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.sets.Art1)]</value>
@@ -1365,10 +1382,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Gallery)">$INFO[Skin.String(Gallery.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.sets.Art1)]</value>
@@ -1379,10 +1396,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Panel)">$INFO[Skin.String(Panel.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.sets.Art1)]</value>
@@ -1393,10 +1410,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),BigList)">$INFO[Skin.String(BigList.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.sets.Art1)]</value>
@@ -1407,10 +1424,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),SongList)">$INFO[Skin.String(SongList.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.sets.Art1)]</value>
@@ -1421,10 +1438,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),BigWall)">$INFO[Skin.String(BigWall.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.sets.Art1)]</value>
@@ -1435,10 +1452,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),InfoWall)">$INFO[Skin.String(InfoWall.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.sets.Art1)]</value>
@@ -1449,10 +1466,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Thumbnail)">$INFO[Skin.String(Thumbnail.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.sets.Art1)]</value>
@@ -1463,10 +1480,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),LowPanel)">$INFO[Skin.String(LowPanel.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.sets.Art1)]</value>
@@ -1477,10 +1494,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Shift)">$INFO[Skin.String(Shift.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.sets.Art1)]</value>
@@ -1491,10 +1508,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Fanart)">$INFO[Skin.String(Fanart.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.sets.Art1)]</value>
@@ -1505,10 +1522,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Arcade)">$INFO[Skin.String(Arcade.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.sets.Art1)]</value>
@@ -1519,10 +1536,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),KeibertzPlus)">$INFO[Skin.String(KeibertzPlus.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.sets.Art1)]</value>
@@ -1533,10 +1550,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Coverflow)">$INFO[Skin.String(Coverflow.s.Art1)]</value>
       <value condition="Container.Content(movies) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.movies.Art1)]</value>
       <value condition="Container.Content(sets) 			+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.sets.Art1)]</value>
@@ -1547,10 +1564,10 @@
       <value condition="Container.Content(albums)			+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.albums.Art1)]</value>
       <value condition="Container.Content(artists) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.artists.Art1)]</value>
       <value condition="Container.Content(songs) 			+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.songs.Art1)]</value>
-      <value condition="[Container.Content(actors) | Content.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.actors.Art1)]</value>
-      <value condition="Content.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.files.Art1)]</value>
-      <value condition="Content.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.games.Art1)]</value>
-      <value condition="Content.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.videos.Art1)]</value>
+      <value condition="[Container.Content(actors) | Container.Content(directors)] 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.actors.Art1)]</value>
+      <value condition="Container.Content(files) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.files.Art1)]</value>
+      <value condition="Container.Content(games) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.games.Art1)]</value>
+      <value condition="Container.Content(videos) 		+ String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.videos.Art1)]</value>
       <value condition="String.IsEqual(Control.GetLabel(10101),Sauna)">$INFO[Skin.String(Sauna.s.Art1)]</value>
       <!-- default to fanart if no property set -->
       <value>thumb</value>
@@ -1612,7 +1629,7 @@
       <value condition="String.IsEqual(Control.GetLabel(10102),landscape)">$VAR[ArtLandscape]</value>
       <value condition="String.IsEqual(Control.GetLabel(10102),thumb)">$VAR[Art1Thumb]</value>
       <!-- Try to default to thumb for episodes, otheriwise fanart if it's populated -->
-      <value condition="String.IsEqual(Container.Content(episodes)) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+      <value condition="Container.Content(episodes) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
       <!-- <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value> -->
       <!-- <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value> -->
       <value>$VAR[ArtPoster]</value>

@@ -41,7 +41,7 @@
         <top>0</top>
         <width>450</width>
         <height>60</height>
-        <texturefocus border="5">listselect_fo.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
         <font>font14</font>
         <textcolor>NormalTextColor</textcolor>
         <focusedcolor>TitleTextColor</focusedcolor>
@@ -57,7 +57,7 @@
         <top>0</top>
         <width>450</width>
         <height>60</height>
-        <texturefocus border="5">listselect_fo.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
         <font>font14</font>
         <textcolor>NormalTextColor</textcolor>
         <focusedcolor>TitleTextColor</focusedcolor>
@@ -75,7 +75,7 @@
         <width>30</width>
         <height>60</height>
         <textoffsetx>15</textoffsetx>
-        <texturefocus border="5">listselect_fo.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
         <alttexturefocus border="5">listselect_fo.png</alttexturefocus>
         <textcolor>TitleTextColor</textcolor>
         <focusedcolor>TitleTextColor</focusedcolor>
@@ -128,7 +128,6 @@
         <textoffsetx>0</textoffsetx>
         <textoffsety>0</textoffsety>
         <aligny>center</aligny>
-        <pulseonselect>false</pulseonselect>
     </default>
     <default type="spincontrolex">
         <left>0</left>
@@ -137,7 +136,7 @@
         <height>60</height>
         <spinwidth>40</spinwidth>
         <spinheight>25</spinheight>
-        <texturefocus border="5">listselect_fo.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
         <textureup colordiffuse="TitleTextColor">osd/numberpicker_up_normal_holo_dark.png</textureup>
         <texturedown colordiffuse="TitleTextColor">osd/numberpicker_down_normal_holo_dark.png</texturedown>
         <textureupfocus colordiffuse="ItemDiffuse">osd/numberpicker_up_normal_holo_dark.png</textureupfocus>
@@ -163,7 +162,7 @@
         <height>60</height>
         <radiowidth />
         <radioheight />
-        <texturefocus border="5">listselect_fo.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
         <label>215</label>
         <font>font14</font>
         <textcolor>NormalTextColor</textcolor>
@@ -178,8 +177,6 @@
     <default type="slider">
         <left>0</left>
         <top>0</top>
-        <controloffsetx>75</controloffsetx>
-        <controloffsety>0</controloffsety>
         <orientation>horizontal</orientation>
     </default>
     <default type="sliderex">
@@ -205,13 +202,11 @@
         <left>0</left>
         <top>0</top>
         <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
-        <pulseonselect>false</pulseonselect>
     </default>
     <default type="resize">
         <left>0</left>
         <top>0</top>
         <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
-        <pulseonselect>false</pulseonselect>
     </default>
     <default type="edit">
         <left>0</left>

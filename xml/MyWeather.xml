@@ -8,7 +8,7 @@
    <onunload>ClearProperty(Window.HasSettings,Home)</onunload>
    <onunload>Skin.Reset(Weather.Zoom.Detailed)</onunload>
    <onunload>Skin.Reset(Weather.Zoom.Alert)</onunload>
-   <allowoverlay>no</allowoverlay>
+  
    <include file="MyWeather-includes-data.xml"/>
    <controls>
       <include>CommonBackground</include>
@@ -199,7 +199,8 @@
          <left>-440</left>
          <include>SideBladeLeft</include>
          <control type="grouplist" id="9050">
-            <visible allowhiddenfocus="true">!Window.IsVisible(1134) + !Control.HasFocus(9013) + !Control.HasFocus(9014)</visible>
+            <!-- <visible allowhiddenfocus="true">!Window.IsVisible(1134) + !Control.HasFocus(9013) + !Control.HasFocus(9014)</visible> -->
+            <visible allowhiddenfocus="true">!Control.HasFocus(9013) + !Control.HasFocus(9014)</visible>
             <animation effect="slide"
                start="-440,0"
                end="0,0"
@@ -271,34 +272,34 @@
             </control>
             <control type="button" id="207">
                <description>Actions label</description>
-               <include>ButtonCommonValues</include>
                <textwidth>352</textwidth>
                <font>font13_title</font>
                <label>31039</label>
                <enable>no</enable>
                <disabledcolor>DisabledColor</disabledcolor>
                <visible>!Skin.HasSetting(Disable.Quicknav) | Player.HasMedia | !String.IsEqual(Playlist.Length(music),0) | !String.IsEqual(Playlist.Length(video),0)</visible>
+               <include>ButtonCommonValues</include>
             </control>
             <control type="button" id="208">
                <description>Refresh button</description>
-               <include>ButtonCommonValues</include>
                <textwidth>352</textwidth>
                <label>184</label>
                <onclick>Weather.Refresh</onclick>
+               <include>ButtonCommonValues</include>
             </control>
             <control type="button" id="209">
                <description>Last Updated Time</description>
-               <include>ButtonCommonValues</include>
                <label>[LOWERCASE]$INFO[Window.Property(Updated)][/LOWERCASE]</label>
                <visible>!String.IsEmpty(Window.Property(Updated))</visible>
                <enable>False</enable>
+               <include>ButtonCommonValues</include>
             </control>
             <control type="button" id="210">
                <description>Settings button</description>
-               <include>ButtonCommonValues</include>
                <textwidth>352</textwidth>
                <label>1390</label>
                <onclick>ActivateWindow(servicesettings,weather)</onclick>
+               <include>ButtonCommonValues</include>
             </control>
             <include>QuicknavButton</include>
             <include>PlaylistButtons</include>

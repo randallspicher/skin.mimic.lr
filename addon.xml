@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.mimic.lr" name="Mimic-LR" version="10.0.2" provider-name="Randall">
+<addon id="skin.mimic.lr" name="Mimic-LR" version="10.0.3" provider-name="Randall">
 	<requires>
 		<import addon="xbmc.gui" version="5.18.0" />
-		<import addon="script.skinshortcuts" version="3.0.1" />
+		<import addon="script.skinshortcuts" version="3.0.6" />
 		<import addon="script.image.resource.select" version="3.0.2" />
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
@@ -15,8 +15,8 @@
 		<platform>all</platform>
 		<license>CC BY-NC-SA 4.0</license>
 		<forum>http://forum.kodi.tv/forumdisplay.php?fid=218</forum>
-		<website></website>
-		<email></email>
+		<!-- <website></website> -->
+		<!-- <email></email> -->
 		<source>https://github.com/randallspicher/skin.mimic.lr/tree/Piers</source>
 		<assets>
 			<icon>resources/icon.png</icon>
@@ -30,6 +30,13 @@
 			<screenshot>resources/screenshot-07.png</screenshot>
 			<screenshot>resources/screenshot-08.png</screenshot>
 		</assets>
-		<news></news>
+		<news>V10.0.3
+			- Updated for Kodi 22 (Piers)
+
+			Important Note: If you are migrating to Kodi 22 (Piers) from previous versions, 
+			you will need to rebuild your custom menus, as script.skinshortcuts has moved to v3, 
+			which is not compatible with menus created using v2
+
+		</news> 
 	</extension>
 </addon>

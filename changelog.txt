@@ -1,3 +1,7 @@
+10.0.3
+* major code cleanup due to new code checker
+* a number of fixes
+
 10.0.2
 * some fixes to extended info screens
 

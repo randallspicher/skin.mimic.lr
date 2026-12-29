@@ -110,9 +110,9 @@
 		</control>
 	</include>
 	<include name="viewPanelTextbox-ContainerCommons">
+		<control type="group">
 		<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(episodes) | Container.Content(videos) | Container.Content(artists) |
 			Container.Content(musicvideos)</visible>
-		<control type="group">
 			<control type="group">
 				<left>38</left>
 				<top>20</top>

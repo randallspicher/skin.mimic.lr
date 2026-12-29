@@ -89,7 +89,7 @@
 					]
 					| [ !String.IsEmpty(ListItem.FileExtension) + $EXP[isSong] ]
 					| [ !String.IsEmpty(ListItem.MusicChannels) ]
-					| [ !String.IsEmpty(ListItem.Codec) ]
+					| [ !String.IsEmpty(ListItem.AudioCodec) ]
 				</visible>
 				<height>50</height>
 				<itemgap>5</itemgap>
@@ -123,8 +123,8 @@
 					<aspectratio>keep</aspectratio>
 				</control>
 				<control type="image">
-					<visible>!String.IsEmpty(ListItem.Codec)</visible>
-					<texture background="true" colordiffuse="TitleTextColor">$INFO[ListItem.Codec,flags/audiocodec/,.png]</texture>
+					<visible>!String.IsEmpty(ListItem.AudioCodec)</visible>
+					<texture background="true" colordiffuse="TitleTextColor">$INFO[ListItem.AudioCodec,flags/audiocodec/,.png]</texture>
 					<width>120</width>
 					<height>50</height>
 					<aspectratio>keep</aspectratio>
@@ -141,10 +141,9 @@
 			<control type="label">
 				<visible>
 					!String.IsEmpty(ListItem.MusicChannels) 
-					| !String.IsEmpty(ListItem.BitsPerSample) 
-					| !String.IsEmpty(ListItem.Samplerate) 
+					| !String.IsEmpty(ListItem.SampleRate) 
 				</visible>
-				<label>$INFO[ListItem.MusicChannels,,ch]$INFO[ListItem.BitsPerSample, ,bit]$INFO[ListItem.Samplerate, ,kHz]</label>
+				<label>$INFO[ListItem.MusicChannels,,ch]$INFO[ListItem.SampleRate, ,kHz]</label>
 				<height>20</height>
 				<font>font12</font>
 				<align>left</align>
@@ -152,10 +151,10 @@
 			</control>
 			<control type="label">
 				<visible>
-					!String.IsEmpty(ListItem.MusicCodec) 
-					| !String.IsEmpty(ListItem.Bitrate) 
+					!String.IsEmpty(ListItem.AudioCodec) 
+					| !String.IsEmpty(ListItem.BitRate) 
 				</visible>
-				<label>$INFO[ListItem.MusicCodec,,]$INFO[ListItem.Bitrate, ,kbps]</label>
+				<label>$INFO[ListItem.AudioCodec,,]$INFO[ListItem.BitRate, ,kbps]</label>
 				<height>20</height>
 				<font>font12</font>
 				<align>left</align>

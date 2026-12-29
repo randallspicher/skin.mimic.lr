@@ -17,7 +17,7 @@
             <ondown>500</ondown>
             <pagecontrol>60</pagecontrol>
             <preloaditems>2</preloaditems>
-            <viewtype label="31086">Icon</viewtype>
+            <viewtype label="31086">icon</viewtype>
             <visible>Container.Content(favourites) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons) | Container.Content(sets) |
 					Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos)</visible>
             <scrolltime tween="quadratic" easing="out">300</scrolltime>
@@ -706,7 +706,7 @@
             <ondown>500</ondown>
             <pagecontrol>60</pagecontrol>
             <preloaditems>2</preloaditems>
-            <viewtype label="31086">Icon</viewtype>
+            <viewtype label="31086">icon</viewtype>
             <visible>Container.Content(artists) | Container.Content(albums)</visible>
             <scrolltime tween="quadratic" easing="out">300</scrolltime>
             <itemlayout height="357" width="357">
@@ -886,7 +886,7 @@
             <pagecontrol>60</pagecontrol>
             <preloaditems>2</preloaditems>
             <scrolltime tween="quadratic" easing="out">300</scrolltime>
-            <viewtype label="31086">Icon</viewtype>
+            <viewtype label="31086">icon</viewtype>
             <visible>Container.Content(images)</visible>
             <itemlayout height="357" width="424">
                <control type="image">
@@ -1047,7 +1047,7 @@
             <ondown>520</ondown>
             <pagecontrol>60</pagecontrol>
             <preloaditems>2</preloaditems>
-            <viewtype label="31086">Icon</viewtype>
+            <viewtype label="31086">icon</viewtype>
             <visible>Container.Content(addons)</visible>
             <scrolltime tween="quadratic" easing="out">300</scrolltime>
             <itemlayout height="357" width="357">

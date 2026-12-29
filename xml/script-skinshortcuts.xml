@@ -2,10 +2,6 @@
 <window type="dialog" id="1134">
    <defaultcontrol always="true">31319</defaultcontrol>
    <onunload>RunScript(script.skinshortcuts,type=buildxml&amp;mode=single&amp;options=clonewidgets&amp;mainmenuID=9000&amp;group=mainmenu|quicknav)</onunload>
-   <allowoverlay>no</allowoverlay>
-   <coordinates>
-      <system>1</system>
-   </coordinates>
    <include condition="!Window.IsVisible(SkinSettings.xml)">Animation.Dialog</include>
    <animation effect="slide"
       start="0,0"
@@ -254,9 +250,8 @@
                <height>90</height>
                <textoffsetx>30</textoffsetx>
                <font>font15</font>
-               <label>$ADDON[script.skinshortcuts 32045]</label>
-               <label2>$INFO[Container(211).ListItem.Property(backgroundName)]</label2>
-               <!--                     <visible>Window.IsVisible(SkinSettings.xml)</visible> -->
+               <label>$LOCALIZE[31404]</label>
+               <label2>$INFO[Container(211).ListItem.Property(backgroundLabel)]</label2>
             </control>
             <control type="button" id="309">
                <description>Change widget</description>

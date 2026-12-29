@@ -29,7 +29,7 @@
         <onright>57</onright>
         <ondown>60</ondown>
         <orientation>horizontal</orientation>
-        <viewtype label="31079">BigWrap</viewtype>
+        <viewtype label="31079">bigwrap</viewtype>
         <visible>Container.Content(favourites) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes) | Container.Content(sets) | Container.Content(musicvideos) | Container.Content(files) | Container.Content(videos)</visible>
         <pagecontrol>60</pagecontrol>
         <preloaditems>2</preloaditems>
@@ -292,7 +292,7 @@
         <onright>57</onright>
         <ondown>60</ondown>
         <orientation>horizontal</orientation>
-        <viewtype label="31079">BigWrap</viewtype>
+        <viewtype label="31079">bigwrap</viewtype>
         <visible>Container.Content(artists) | Container.Content(albums) | Container.Content(addons)</visible>
         <pagecontrol>60</pagecontrol>
         <scrolltime tween="quadratic">400</scrolltime>

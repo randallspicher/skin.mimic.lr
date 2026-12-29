@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1120" type="dialog">
    <defaultcontrol always="true">31305</defaultcontrol>
-   <coordinates>
-      <system>1</system>
-      <left>361</left>
-      <top>170</top>
-   </coordinates>
    <include>Animation.Dialog</include>
    <controls>
+      <!-- <left>361</left> -->
+      <!-- <top>170</top> -->
       <include content="DialogBackgroundCommons">
          <param name="DialogBackgroundWidth" value="1198"/>
          <param name="DialogBackgroundHeight" value="740"/>
@@ -26,7 +23,7 @@
          <ondown>9001</ondown>
          <onleft>9001</onleft>
          <onright>9001</onright>
-         <onright>6</onright>
+         <!-- <onright>6</onright> -->
          <control type="button" id="90201">
             <description>Background Type</description>
             <width>1074</width>

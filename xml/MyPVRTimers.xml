@@ -6,7 +6,7 @@
     <onload>ClearProperty(MediaMenu,Home)</onload>
     <onunload>ClearProperty(MediaMenu,Home)</onunload>
     <onunload>ClearProperty(Window.HasSettings,Home)</onunload>
-    <allowoverlay>no</allowoverlay>
+ 
     <views>50</views>
     <controls>
         <include>CommonBackground</include>

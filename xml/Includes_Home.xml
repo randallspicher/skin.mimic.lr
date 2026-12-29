@@ -10,7 +10,7 @@
          <control type="button">
             <width>10</width>
             <height>960</height>
-            <texturefocus />
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
             <onfocus>SetFocus(9010)</onfocus>
             <visible>system.getbool(input.enablemouse)</visible>
          </control>
@@ -65,7 +65,7 @@
          <control type="button">
             <width>1920</width>
             <height>10</height>
-            <texturefocus />
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
             <onfocus>SetFocus(9010)</onfocus>
             <visible>system.getbool(input.enablemouse)</visible>
          </control>

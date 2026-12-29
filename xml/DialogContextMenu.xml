@@ -11,7 +11,6 @@
     </animation>
     <animation effect="slide" time="0" start="0" end="705" condition="Window.IsVisible(script-skinshortcuts.xml) | Window.IsVisible(profiles)">Conditional</animation>
     <coordinates>
-        <system>1</system>
         <left>0</left>
         <top>-5</top>
     </coordinates>
@@ -32,12 +31,12 @@
             <height min="60" max="1080">auto</height>
             <itemgap>0</itemgap>
             <control type="button" id="995">
-                <label>222</label>
+                <label>$LOCALIZE[222]</label>
                 <onclick>Back</onclick>
                 <visible>Skin.HasSetting(Enable.TouchScreen)</visible>
             </control>
             <control type="button" id="994">
-                <label>$LOCALIZE[14098] $LOCALIZE[20410]</label>
+                <label>$LOCALIZE[31401]</label>
                 <onclick>PlayMedia($ESCINFO[ListItem.Trailer])</onclick>
                 <visible>!String.IsEmpty(ListItem.Trailer)</visible>
             </control>

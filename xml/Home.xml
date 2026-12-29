@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <window>
    <defaultcontrol always="true">9000</defaultcontrol>
-   <allowoverlay>no</allowoverlay>
    <onload>SetProperty(CurrentSkin,skin.mimic.lr,home)</onload>
    <!--
     <onload>RunScript(script.skinshortcuts,type=buildxml&amp;mode=single&amp;options=clonewidgets&amp;mainmenuID=9000&amp;group=mainmenu|quicknav)</onload>
@@ -13,9 +12,7 @@
       <control type="wraplist" id="9033">
          <include>HiddenList</include>
          <content>$INFO[Container(9010).ListItem.Property(backgroundPlaylist)]</content>
-         <autoscroll time="7000"
-            delay="7000"
-            repeat="7000">!Skin.HasSetting(Disable.AutoScroll)
+         <autoscroll time="7000">!Skin.HasSetting(Disable.AutoScroll)
                 +
                 String.IsEqual(Container(9010).ListItem.Property(background),playlistBackground)</autoscroll>
          <visible>String.IsEqual(Container(9010).ListItem.Property(background),playlistBackground)</visible>
@@ -23,9 +20,7 @@
       <control type="wraplist" id="9034">
          <include>HiddenList</include>
          <content>$INFO[Container(9000).ListItem.Property(backgroundPlaylist)]</content>
-         <autoscroll time="7000"
-            delay="7000"
-            repeat="7000">!Skin.HasSetting(Disable.AutoScroll)
+         <autoscroll time="7000">!Skin.HasSetting(Disable.AutoScroll)
                 +
                 String.IsEqual(Container(9000).ListItem.Property(background),playlistBackground)</autoscroll>
          <visible>String.IsEqual(Container(9000).ListItem.Property(background),playlistBackground)</visible>
@@ -33,9 +28,10 @@
       <control type="multiimage">
          <include>FullscreenDimensions</include>
          <include>BackgroundFadeAnimation</include>
-         <imagepath background="true">$VAR[HomeBackgroundVar]</imagepath>
+         <!-- <imagepath background="true">$VAR[HomeBackgroundVar]</imagepath> -->
+       <imagepath background="true">$INFO[Container(9000).ListItem.Property(backgroundPath)]</imagepath>
       </control>
-      <include>skinshortcuts-template-WidgetFanart</include>
+      <!-- <include>skinshortcuts-template-WidgetFanart</include> -->
       <control type="visualisation">
          <visible>Player.HasAudio + !Skin.HasSetting(Disable.ShowBackgroundVis) +
                 !SlideShow.IsActive</visible>

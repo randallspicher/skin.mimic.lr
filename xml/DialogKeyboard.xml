@@ -2,7 +2,6 @@
 <window>
     <defaultcontrol>300</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>300</left>
         <top>262</top>
     </coordinates>
@@ -23,7 +22,7 @@
                 <height>50</height>
                 <align>center</align>
                 <font>font15</font>
-                <texturefocus />
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
                 <texturenofocus />
             </control>
             <control type="group" id="4000">

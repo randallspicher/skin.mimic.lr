@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
-	<allowoverlay>no</allowoverlay>
 	<controls>
 		<include>Topbar</include>
 
@@ -41,7 +40,7 @@
 							<width>200</width>
 							<height>50</height>
 							<font>font15</font>
-							<textcolor>labelTextColor</textcolor>
+							<textcolor>LabelTextColor</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 						<control type="label">
@@ -300,7 +299,7 @@
 					<left>231</left>
 					<top>570</top>
 					<height>34</height>
-					<texturefocus>blank.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
 					<texturenofocus>blank.png</texturenofocus>
 					<include>ButtonInfoDialogsCommonValues</include>
 					<visible>Integer.IsGreater(Container(50).NumItems,0)</visible>

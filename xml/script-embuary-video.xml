@@ -77,7 +77,7 @@
 					<left>280</left>
 					<right>150</right>
 					<label>$INFO[Container(10051).ListItem.Label]$INFO[Container(10051).ListItem.Year, ([COLOR FFA0A0A0],[/COLOR])]</label>
-					<font>font18</font>
+					<font>font16</font>
 					<aligny>center</aligny>
 					<shadowcolor>50000000</shadowcolor>
 					<height>100</height>
@@ -88,7 +88,6 @@
 					<texture>tmdb.png</texture>
 					<height>65</height>
 					<width>200</width>
-					<aligny>center</aligny>
 					<aspectratio align="right">keep</aspectratio>
 				</control>
 			</control>
@@ -236,7 +235,6 @@
 						<height>640</height>
 						<itemgap>5</itemgap>
 						<orientation>vertical</orientation>
-						<aligny>top</aligny>
 						<control type="label">
 							<label>[COLOR LabelTextColor]$LOCALIZE[126]:[/COLOR][CR]$INFO[Container(10051).ListItem.Status]</label>
 							<height>80</height>

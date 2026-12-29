@@ -3,7 +3,6 @@
    <defaultcontrol>9000</defaultcontrol>
    <include>Animation.Dialog</include>
    <coordinates>
-      <system>1</system>
       <left>0</left>
       <top>0</top>
    </coordinates>
@@ -35,7 +34,6 @@
             <description>Exit button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.ShowExitButton</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -44,7 +42,6 @@
             <description>Shutdown button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <colordiffuse>dialog</colordiffuse>
          </control>
@@ -52,7 +49,6 @@
             <description>Custom Shutdown Timer</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>!System.HasAlarm(shutdowntimer)</visible>
             <visible>System.CanPowerDown | System.CanSuspend | System.CanHibernate</visible>
@@ -62,7 +58,6 @@
             <description>Cancel Shutdown Timer</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.HasAlarm(shutdowntimer)</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -71,7 +66,6 @@
             <description>Suspend button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.CanSuspend</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -80,7 +74,6 @@
             <description>Hibernate button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.CanHibernate</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -89,7 +82,6 @@
             <description>Reboot button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.CanReboot</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -98,7 +90,6 @@
             <description>Logoff button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible>
             <visible>System.Loggedon</visible>
@@ -108,7 +99,6 @@
             <description>Master mode button</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.HasLocks</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -117,16 +107,14 @@
             <description>Inhibit idle shutdown</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
-            <visible>System.HasShutdown +!System.IsInhibit</visible>
+            <visible>System.HasShutdown + !System.IsInhibit</visible>
             <colordiffuse>dialog</colordiffuse>
          </control>
          <control type="image" id="90313">
             <description>Allow idle shutdown</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <visible>System.HasShutdown + System.IsInhibit</visible>
             <colordiffuse>dialog</colordiffuse>
@@ -135,7 +123,6 @@
             <description>Settings</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <colordiffuse>dialog</colordiffuse>
          </control>
@@ -143,7 +130,6 @@
             <description>Reload Skin</description>
             <width>510</width>
             <height>60</height>
-            <align>left</align>
             <texture border="16">button_bg.png</texture>
             <colordiffuse>dialog</colordiffuse>
          </control>

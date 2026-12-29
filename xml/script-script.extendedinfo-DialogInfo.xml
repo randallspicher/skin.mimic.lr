@@ -23,7 +23,7 @@
 		<control type="button" id="20000">
 			<height>0</height>
 			<width>0</width>
-			<texturefocus>-</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
 			<left>-5000</left>
 			<onfocus>SetFocus(132)</onfocus>
 			<onclick>noop</onclick>
@@ -32,7 +32,7 @@
 		<control type="button" id="20001">
 			<height>0</height>
 			<width>0</width>
-			<texturefocus>-</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
 			<left>-5000</left>
 			<onclick>noop</onclick>
 			<visible allowhiddenfocus="true">Control.HasFocus(20001)</visible>
@@ -69,7 +69,7 @@
 					<width>830</width>
 					<height>130</height>
 					<aspectratio align="right">keep</aspectratio>
-					<texture>extendedinfo/moviedb.png</texture>
+					<texture>moviedb.png</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -83,7 +83,7 @@
 					<height>60</height>
 					<width>1050</width>
 					<label>$INFO[Window.Property(label)]</label>
-					<font>font30_title</font>
+					<font>font30</font>
 					<scroll>true</scroll>
 				</control>
 				<control type="image">

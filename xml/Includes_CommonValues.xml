@@ -11,10 +11,6 @@
         <top>-300</top>
         <width>1</width>
         <height>1</height>
-        <texturefocus />
-        <texturenofocus />
-        <label />
-        <font />
     </include>
     <include name="HiddenList">
         <left>-100</left>
@@ -29,7 +25,7 @@
         <width>400</width>
         <textwidth>300</textwidth>
         <font>font13</font>
-        <radioposx>340</radioposx>
+        <!-- <radioposx>340</radioposx> -->
     </include>
     <include name="ButtonInfoDialogsCommonValues">
         <width>277</width>
@@ -45,7 +41,6 @@
         <font>font15</font>
         <selectedcolor>SelectedColor</selectedcolor>
         <texturenofocus colordiffuse="BorderDiffuse" border="5">listselect_fo.png</texturenofocus>
-        <alttexturenofocus colordiffuse="33ffffff" border="5">listselect_fo.png</alttexturenofocus>
     </include>
     <include name="Objects_DoubleKeyOff">
         <left>-123</left>
@@ -64,11 +59,9 @@
         <textoffsetx>15</textoffsetx>
         <aligny>top</aligny>
         <font>font14</font>
-        <texturefocus>blank.png</texturefocus>
-        <texturenofocus>blank.png</texturenofocus>
-        <onclick>noop</onclick>
+        <!-- <onclick>noop</onclick> -->
     </include>
-    <include name="SettingsPanelButtonsValues">
+    <!-- <include name="SettingsPanelButtonsValues">
         <height>90</height>
         <width>1256</width>
         <textoffsetx>15</textoffsetx>
@@ -76,13 +69,13 @@
         <aligny>top</aligny>
         <font>font15</font>
         <onclick>noop</onclick>
-    </include>
+    </include> -->
     <!-- Media Flags -->
     <include name="MediaFlagVars">
 <!-- 		<width>130</width> -->
         <height>50</height>
         <aspectratio>keep</aspectratio>
-        <fadetime>250</fadetime>
+        <!-- <fadetime>250</fadetime> -->
         <colordiffuse>TitleTextColor</colordiffuse>
         <animation effect="fade" time="200">VisibleChange</animation>
     </include>

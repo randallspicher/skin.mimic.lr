@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-    <allowoverlay>no</allowoverlay>
+   
     <defaultcontrol always="false">101</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>0</left>
         <top>0</top>
     </coordinates>
@@ -40,8 +39,8 @@
                 <top>45</top>
                 <width>1830</width>
                 <height>450</height>
-                <onleft>111</onleft>
-                <onright>111</onright>
+                <!-- <onleft>111</onleft> -->
+                <!-- <onright>111</onright> -->
                 <onup>110</onup>
                 <ondown>110</ondown>
                 <pagecontrol>101</pagecontrol>

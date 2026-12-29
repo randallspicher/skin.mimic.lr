@@ -112,7 +112,7 @@
 					<width>135</width>
 					<height>26</height>
 					<animation effect="fade" start="100" end="60" time="0" condition="!Skin.HasSetting(Disable.Animations) + String.IsEmpty(ListItem.Rating)">Conditional</animation>
-					<texture fallback="flags/stars/0.0.png">$INFO[ListItem.Rating,flags/stars/,.png]</texture>
+					<texture fallback="extendedinfo/flags/stars/0.0.png">$INFO[ListItem.Rating,flags/stars/,.png]</texture>
 				</control>
 				<control type="textbox">
 					<top>450</top>
@@ -120,7 +120,7 @@
 					<width>395</width>
 					<height>500</height>
 					<align>justify</align>
-					<label fallback="416">$INFO[ListItem.Plot,,[CR][CR]  ]</label>
+					<label>$INFO[ListItem.Plot,,[CR][CR]  ]</label>
 <!-- 					<autoscroll delay="10000" time="1600" repeat="10000">true</autoscroll> -->
 					<font>font12</font>
 					<textcolor>FFDDDDDD</textcolor>
@@ -151,7 +151,7 @@
 					<pagecontrol>72</pagecontrol>
 					<scrolltime tween="quadratic">300</scrolltime>
 					<onleft>9000</onleft>
-					<onright>72</onright>
+					<!-- <onright>72</onright> -->
 					<onup>700</onup>
 					<ondown>600</ondown>
 					<orientation>vertical</orientation>
@@ -263,11 +263,11 @@
 					<top>0</top>
 					<width>1400</width>
 					<height>1080</height>
-					<viewtype label="Wall">list</viewtype>
+					<viewtype label="$LOCALIZE[31086]">list</viewtype>
 					<pagecontrol>72</pagecontrol>
 					<scrolltime tween="cubic" easing="out">500</scrolltime>
 					<onleft>9000</onleft>
-					<onright>72</onright>
+					<!-- <onright>72</onright> -->
 					<onup>700</onup>
 					<ondown>600</ondown>
 					<orientation>vertical</orientation>
@@ -611,7 +611,6 @@
 				<width>438</width>
 				<height>830</height>
 				<orientation>vertical</orientation>
-				<scroll>true</scroll>
 				<itemgap>0</itemgap>
 				<onup>7000</onup>
 				<ondown>9000</ondown>

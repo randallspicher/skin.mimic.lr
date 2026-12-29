@@ -2,7 +2,6 @@
 <window>
     <defaultcontrol always="true">9000</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>457</left>
         <top>198</top>
     </coordinates>
@@ -53,7 +52,7 @@
             </control>
             <control type="group" id="9000">
                 <control type="panel" id="3">
-                <descrption>CONTROL BUTTONS</descrption>
+                <description>CONTROL BUTTONS</description>
                     <left>32</left>
                     <top>88</top>
                     <width>942</width>
@@ -122,7 +121,7 @@
 
                 </control>
                 <control type="panel" id="6">
-					<descrption>LIST OF SELECTIONS</descrption>
+					<description>LIST OF SELECTIONS</description>
                     <left>32</left>
                     <top>88</top>
                     <width>942</width>
@@ -155,7 +154,7 @@
                         </control>
 
                         <control type="label">
-                            <visible>!Window.IsVisible(selectvideoversion)</visible>
+                            <!-- <visible>!Window.IsVisible(selectvideoversion)</visible> -->
                             <left>120</left>
                             <top>3</top>
                             <width>770</width>
@@ -164,19 +163,20 @@
                             <textoffsetx>15</textoffsetx>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
-                        <control type="label">
-                            <visible>Window.IsVisible(selectvideoversion)</visible>
-                            <left>120</left>
-                            <top>3</top>
-                            <width>770</width>
-                            <height>70</height>
-                            <font>font30</font>
-                            <textoffsetx>15</textoffsetx>
-                            <label>$INFO[ListItem.VideoVersionName]</label>
-                        </control>
 
-                        <control type="label">
-                            <visible>!Window.IsVisible(selectvideoversion)</visible>
+                         <!-- <control type="label"> -->
+                            <!-- <visible>Window.IsVisible(selectvideoversion)</visible> -->
+                            <!-- <left>120</left> -->
+                            <!-- <top>3</top> -->
+                            <!-- <width>770</width> -->
+                            <!-- <height>70</height> -->
+                            <!-- <font>font30</font> -->
+                            <!-- <textoffsetx>15</textoffsetx> -->
+                            <!-- <label>$INFO[ListItem.VideoVersionName]</label> -->
+                        <!-- </control> -->
+ 
+                      <control type="label">
+                            <!-- <visible>!Window.IsVisible(selectvideoversion)</visible> -->
                             <left>120</left>
                             <top>52</top>
                             <width>770</width>
@@ -184,15 +184,15 @@
                             <textoffsetx>15</textoffsetx>
                             <label>$INFO[ListItem.Label2]</label>
                         </control>
-                        <control type="label">
-                            <visible>Window.IsVisible(selectvideoversion)</visible>
-                            <left>120</left>
-                            <top>52</top>
-                            <width>770</width>
-                            <height>60</height>
-                            <textoffsetx>15</textoffsetx>
-                            <label>$VAR[VideoSourceFlagVar,, ]$INFO[ListItem.VideoResolution,, ]$INFO[Listitem.HdrType,, ]$INFO[ListItem.AudioCodec,,-]$INFO[ListItem.AudioChannels,,ch ]$INFO[ListItem.Duration]</label>
-                        </control>
+                        <!-- <control type="label"> -->
+                            <!-- <visible>Window.IsVisible(selectvideoversion)</visible> -->
+                            <!-- <left>120</left> -->
+                            <!-- <top>52</top> -->
+                            <!-- <width>770</width> -->
+                            <!-- <height>60</height> -->
+                            <!-- <textoffsetx>15</textoffsetx> -->
+                            <!-- <label>$VAR[VideoSourceFlagVar,, ]$INFO[ListItem.VideoResolution,, ]$INFO[Listitem.HdrType,, ]$INFO[ListItem.AudioCodec,,-]$INFO[ListItem.AudioChannels,,ch ]$INFO[ListItem.Duration]</label> -->
+                        <!-- </control> -->
  
  
                         <control type="label">
@@ -229,7 +229,7 @@
 
 
                         <control type="label">
-                            <visible>!Window.IsVisible(selectvideoversion)</visible>
+                            <!-- <visible>!Window.IsVisible(selectvideoversion)</visible> -->
                             <left>120</left>
                             <top>3</top>
                             <width>770</width>
@@ -238,19 +238,19 @@
                             <textoffsetx>15</textoffsetx>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
-                        <control type="label">
-                            <visible>Window.IsVisible(selectvideoversion)</visible>
-                            <left>120</left>
-                            <top>3</top>
-                            <width>770</width>
-                            <height>70</height>
-                            <font>font30</font>
-                            <textoffsetx>15</textoffsetx>
-                            <label>$INFO[ListItem.VideoVersionName]</label>
-                        </control>
+                        <!-- <control type="label"> -->
+                            <!-- <visible>Window.IsVisible(selectvideoversion)</visible> -->
+                            <!-- <left>120</left> -->
+                            <!-- <top>3</top> -->
+                            <!-- <width>770</width> -->
+                            <!-- <height>70</height> -->
+                            <!-- <font>font30</font> -->
+                            <!-- <textoffsetx>15</textoffsetx> -->
+                            <!-- <label>$INFO[ListItem.VideoVersionName]</label> -->
+                        <!-- </control> -->
 
                        <control type="label">
-                            <visible>!Window.IsVisible(selectvideoversion)</visible>
+                            <!-- <visible>!Window.IsVisible(selectvideoversion)</visible> -->
                             <left>120</left>
                             <top>52</top>
                             <width>770</width>
@@ -258,15 +258,15 @@
                             <textoffsetx>15</textoffsetx>
                             <label>$INFO[ListItem.Label2]</label>
                         </control>
-                        <control type="label">
-                            <visible>Window.IsVisible(selectvideoversion)</visible>
-                            <left>120</left>
-                            <top>52</top>
-                            <width>770</width>
-                            <height>60</height>
-                            <textoffsetx>15</textoffsetx>
-                            <label>$VAR[VideoSourceFlagVar,, ]$INFO[ListItem.VideoResolution,, ]$INFO[Listitem.HdrType,, ]$INFO[ListItem.AudioCodec,,-]$INFO[ListItem.AudioChannels,,ch ]$INFO[ListItem.Duration]</label>
-                        </control>
+                        <!-- <control type="label"> -->
+                            <!-- <visible>Window.IsVisible(selectvideoversion)</visible> -->
+                            <!-- <left>120</left> -->
+                            <!-- <top>52</top> -->
+                            <!-- <width>770</width> -->
+                            <!-- <height>60</height> -->
+                            <!-- <textoffsetx>15</textoffsetx> -->
+                            <!-- <label>$VAR[VideoSourceFlagVar,, ]$INFO[ListItem.VideoResolution,, ]$INFO[Listitem.HdrType,, ]$INFO[ListItem.AudioCodec,,-]$INFO[ListItem.AudioChannels,,ch ]$INFO[ListItem.Duration]</label> -->
+                        <!-- </control> -->
   
  
                         <control type="label">

@@ -6,7 +6,6 @@
     <onload>ClearProperty(MediaMenu,Home)</onload>
     <onunload>ClearProperty(MediaMenu,Home)</onunload>
     <onunload>ClearProperty(Window.HasSettings,Home)</onunload>
-    <allowoverlay>no</allowoverlay>
     <views>50</views>
     <controls>
         <include>CommonBackground</include>
@@ -234,7 +233,7 @@
 			<label>$INFO[PVR.ChannelNumberInput]</label>
             <textcolor>NormalTextColor</textcolor>
 			<shadowcolor>black</shadowcolor>
-			<align>top</align>
+			<aligny>top</aligny>
 			<font>font54</font>
 			<visible>!String.IsEmpty(PVR.ChannelNumberInput)</visible>
 		</control>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <window>
 	<defaultcontrol></defaultcontrol>
-	<allowoverlay>true</allowoverlay>
-	<backgroundcolor>BackgroundColor</backgroundcolor>
+ 	<backgroundcolor>BackgroundColor</backgroundcolor>
 	
 
 <!-- 	<onload condition="System.HasAddon(script.artistslideshow) + !Skin.HasSetting(hide_background_fanart) +!Skin.HasSetting(HideVisualizationFanart)">RunScript(script.artistslideshow)</onload> -->

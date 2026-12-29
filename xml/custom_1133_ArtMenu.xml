@@ -2,11 +2,6 @@
 <window type="dialog" id="1133">
 	<defaultcontrol always="true">90500</defaultcontrol>
 	<onunload>Skin.Reset(Art2Customizer)</onunload>
-	<coordinates>
-		<left>0</left>
-		<top>0</top>
-		<system>1</system>
-	</coordinates>
 	<controls>
 		<include content="SideBladeCloseIcon">
 			<param name="CloseIconDialogClose" value="Dialog.Close(1133)" />
@@ -81,5 +76,3 @@
 		</control>
 	</controls>
 </window>
-
-

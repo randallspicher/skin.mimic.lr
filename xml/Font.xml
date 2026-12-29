@@ -5,7 +5,10 @@
  	<include file="fonts/GenericFont.xml"/>
 
 	<fontset id="Default" idloc="31390">
-	 	<include file="fonts/weblysleek.xml">weblysleek-font</include>
+	 	<!-- <include file="fonts/weblysleek.xml">weblysleek-font</include> -->
+		<include content="GenericFont">
+			<param name="filename" value="weblysleekuil.ttf" />
+		</include>
 	</fontset>
 
 	<fontset id="Arial" idloc="31948">
@@ -113,5 +116,3 @@
 	</fontset>
 
 </fonts>
-
-

@@ -37,7 +37,7 @@
                 <pagecontrol>60</pagecontrol>
                 <preloaditems>2</preloaditems>
                 <orientation>Horizontal</orientation>
-                <viewtype label="31245">Icon</viewtype>
+                <viewtype label="31245">icon</viewtype>
                 <visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets) | Container.Content(artists) | Container.Content(albums)</visible>
                 <scrolltime tween="quadratic" easing="out">300</scrolltime>
                 <itemlayout height="387" width="262">
@@ -97,7 +97,7 @@
                     <top>25</top>
                     <width>750</width>
                     <height>130</height>
-                    <font>font35_title</font>
+                    <font>font32_title</font>
                     <wrapmultiline>true</wrapmultiline>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEqual(Control.GetLabel(9991),blank.png)</visible>
@@ -178,7 +178,7 @@
                 <pagecontrol>60</pagecontrol>
                 <preloaditems>2</preloaditems>
                 <orientation>Horizontal</orientation>
-                <viewtype label="31245">Icon</viewtype>
+                <viewtype label="31245">icon</viewtype>
                 <scrolltime tween="quadratic" easing="out">300</scrolltime>
                 <itemlayout height="367" width="367">
                     <control type="group">
@@ -229,7 +229,7 @@
                     <top>25</top>
                     <width>750</width>
                     <height>130</height>
-                    <font>font35_title</font>
+                    <font>font32_title</font>
                     <wrapmultiline>true</wrapmultiline>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEqual(Control.GetLabel(9991),blank.png)</visible>

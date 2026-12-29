@@ -84,7 +84,7 @@
 				<onback condition="$EXP[GameSupport] + Player.HasVideo">PlayerControl(Stop)</onback>
 				<orientation>horizontal</orientation>
 				<scrolltime tween="quadratic" easing="out">400</scrolltime>
-				<viewtype label="Arcade">list</viewtype>
+				<viewtype label="$LOCALIZE[31320]">list</viewtype>
 				<focusposition>5</focusposition>
 				<pagecontrol>60</pagecontrol>
 				<autoscroll>false</autoscroll>
@@ -800,7 +800,7 @@
 							<align>left</align>
 							<aligny>center</aligny>
 							<textcolor>TitleTextColor</textcolor>
-							<font>font20</font>
+							<font>font16</font>
 							<label>$INFO[ListItem.Label]</label>
 							<scroll>false</scroll>
 						</control>
@@ -880,7 +880,7 @@
 							<top>115</top>
 							<width>480</width>
 							<height>270</height>
-							<texture background="true" fallback="citristex/fallback_ws.jpg">$VAR[FanartIconVar]</texture>
+							<texture background="true">$VAR[FanartIconVar]</texture>
 							<aspectratio>stretch</aspectratio>
 							<bordertexture border="5" colordiffuse="BorderDiffuse">listselect_fo.png</bordertexture>
 							<bordersize>5</bordersize>
@@ -911,7 +911,7 @@
 								<align>left</align>
 								<aligny>center</aligny>
 								<textcolor>TitleTextColor</textcolor>
-								<font>font20</font>
+								<font>font16</font>
 								<label>$INFO[ListItem.Label]</label>
 								<scroll>false</scroll>
 							</control>
@@ -1150,7 +1150,7 @@
 			<bottom>520</bottom>
 			<texture colordiffuse="66000000" border="5">listselect_fo.png</texture>
 		</control>
-		<control type="label">
+		<control type="fadelabel">
 			<left>110</left>
 			<top>180</top>
 			<width>965</width>
@@ -1172,7 +1172,7 @@
 			<align>left</align>
 			<aligny>center</aligny>
 			<textcolor>AltTextColor</textcolor>
-			<font>font20</font>
+			<font>font16</font>
 			<label>[UPPERCASE]$INFO[ListItem.Year] [COLOR=TitleTextColor]•[/COLOR] $INFO[ListItem.Genre][/UPPERCASE]</label>
 			<scroll>false</scroll>
 		</control>
@@ -1202,22 +1202,22 @@
 			<control type="image">
 				<left>110</left>
 				<top>485</top>
-				<include>MediaFlagVars</include>
 				<height>50</height>
 				<width>160</width>
 				<texture colordiffuse="TitleTextColor">$VAR[StarRatingVar]</texture>
 				<aspectratio align="left">keep</aspectratio>
 				<visible>!Skin.HasSetting(Arcade.Games.HideStars)</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
 				<left>860</left>
 				<top>485</top>
-				<include>MediaFlagVars</include>
 				<height>50</height>
 				<width>200</width>
 				<texture>resource://resource.images.gamestudios.grayscale/$INFO[ListItem.Studio,,.png]</texture>
 				<aspectratio align="right">keep</aspectratio>
 				<visible>!Skin.HasSetting(Arcade.Games.HideStudioFlags)</visible>
+				<include>MediaFlagVars</include>
 			</control>
 		</control>
 		<control type="grouplist">
@@ -1232,40 +1232,40 @@
 			<orientation>horizontal</orientation>
 			<include>VisibleFadeEffect</include>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>75</width>
 				<texture>$INFO[ListItem.VideoResolution,flags/videoresolution/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.VideoResolution) + ![$EXP[isTvshow] | $EXP[isSeason]]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>75</width>
 				<texture>$VAR[VideoSourceFlagVar,flags/source/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.VideoCodec) + ![$EXP[isTvshow] | $EXP[isSeason]]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>110</width>
 				<texture>$INFO[ListItem.VideoAspect,flags/aspectratio/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.VideoAspect) + [![$EXP[isTvshow] | $EXP[isSeason] | Control.IsVisible(500) | Control.IsVisible(50) | Control.IsVisible(57) |
 					Control.IsVisible(501) | Control.IsVisible(55)] | Window.IsActive(movieinformation)]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>130</width>
 				<texture>$INFO[ListItem.AudioCodec,flags/audiocodec/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.AudioCodec) + ![$EXP[isTvshow] | $EXP[isSeason]]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>130</width>
 				<texture>$INFO[ListItem.AudioChannels,flags/audiochannel/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.AudioChannels) + ![$EXP[isTvshow] | $EXP[isSeason] | Control.IsVisible(500) | Control.IsVisible(57) | Control.IsVisible(55)]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 		</control>
 		<control type="group">
@@ -1308,7 +1308,7 @@
 					<wrapmultiline>true</wrapmultiline>
 				</control>
 				<control type="label">
-					<descrption>"Episodes"</descrption>
+					<description>"Episodes"</description>
 					<top>56</top>
 					<width>200</width>
 					<height>30</height>
@@ -1367,21 +1367,21 @@
 		<control type="image">
 			<left>780</left>
 			<top>485</top>
-			<include>MediaFlagVars</include>
 			<height>50</height>
 			<width>160</width>
 			<texture colordiffuse="TitleTextColor">$VAR[StarRatingVar]</texture>
 			<aspectratio align="left">keep</aspectratio>
 			<visible>$EXP[ArcadeHideStars]</visible>
+			<include>MediaFlagVars</include>
 		</control>
 		<control type="image">
 			<left>960</left>
 			<top>480</top>
-			<include>MediaFlagVars</include>
 			<height>60</height>
 			<width>130</width>
 			<texture>resource://resource.images.studios.white/$INFO[ListItem.Studio,,.png]</texture>
 			<visible>$EXP[ArcadeHideStudioFlags]</visible>
+			<include>MediaFlagVars</include>
 		</control>
 		<control type="image">
 			<left>1130</left>
@@ -1433,7 +1433,7 @@
 	<include name="Arcade.Template.BigInfo">
 		<control type="group">
 			<top>20</top>
-			<control type="label">
+			<control type="fadelabel">
 				<left>0</left>
 				<top>160</top>
 				<width>1920</width>
@@ -1554,7 +1554,7 @@
 				<height>398</height>
 			</control>
 		</control>
-		<control type="label">
+		<control type="fadelabel">
 			<left>840</left>
 			<top>180</top>
 			<width>965</width>
@@ -1576,7 +1576,7 @@
 			<align>left</align>
 			<aligny>center</aligny>
 			<textcolor>AltTextColor</textcolor>
-			<font>font20</font>
+			<font>font16</font>
 			<label>[UPPERCASE]$INFO[ListItem.Year] [COLOR=TitleTextColor]•[/COLOR] $INFO[ListItem.Genre][/UPPERCASE]</label>
 			<scroll>false</scroll>
 		</control>
@@ -1606,22 +1606,22 @@
 			<control type="image">
 				<left>840</left>
 				<top>485</top>
-				<include>MediaFlagVars</include>
 				<height>50</height>
 				<width>160</width>
 				<texture colordiffuse="TitleTextColor">$VAR[StarRatingVar]</texture>
 				<aspectratio align="left">keep</aspectratio>
 				<visible>!Skin.HasSetting(Arcade.Games.HideStars)</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
 				<left>1600</left>
 				<top>485</top>
-				<include>MediaFlagVars</include>
 				<height>50</height>
 				<width>200</width>
 				<texture>resource://resource.images.gamestudios.grayscale/$INFO[ListItem.Studio,,.png]</texture>
 				<aspectratio align="right">keep</aspectratio>
 				<visible>!Skin.HasSetting(Arcade.Games.HideStudioFlags)</visible>
+				<include>MediaFlagVars</include>
 			</control>
 		</control>
 		<control type="grouplist">
@@ -1636,40 +1636,40 @@
 			<orientation>horizontal</orientation>
 			<include>VisibleFadeEffect</include>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>75</width>
 				<texture>$INFO[ListItem.VideoResolution,flags/videoresolution/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.VideoResolution) + ![$EXP[isTvshow] | $EXP[isSeason]]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>130</width>
 				<texture>$VAR[VideoSourceFlagVar,flags/source/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.VideoCodec) + ![$EXP[isTvshow] | $EXP[isSeason]]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>110</width>
 				<texture>$INFO[ListItem.VideoAspect,flags/aspectratio/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.VideoAspect) + [![$EXP[isTvshow] | $EXP[isSeason] | Control.IsVisible(500) | Control.IsVisible(50) | Control.IsVisible(57) |
 					Control.IsVisible(501) | Control.IsVisible(55)] | Window.IsActive(movieinformation)]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<width>130</width>
 				<height>60</height>
 				<texture>$INFO[ListItem.AudioCodec,flags/audiocodec/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.AudioCodec) + ![$EXP[isTvshow] | $EXP[isSeason]]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 			<control type="image">
-				<include>MediaFlagVars</include>
 				<height>60</height>
 				<width>100</width>
 				<texture>$INFO[ListItem.AudioChannels,flags/audiochannel/,.png]</texture>
 				<visible>!String.IsEmpty(ListItem.AudioChannels) + ![$EXP[isTvshow] | $EXP[isSeason] | Control.IsVisible(500) | Control.IsVisible(57) | Control.IsVisible(55)]</visible>
+				<include>MediaFlagVars</include>
 			</control>
 		</control>
 		<control type="group">
@@ -1771,11 +1771,11 @@
 		<control type="image">
 			<left>1690</left>
 			<top>480</top>
-			<include>MediaFlagVars</include>
 			<width>130</width>
 			<height>60</height>
 			<texture>resource://resource.images.studios.white/$INFO[ListItem.Studio,,.png]</texture>
 			<visible>[Container.Content(Movies)| Container.Content(sets)] | [Container.Content(TVShows)| Container.Content(seasons)]</visible>
+			<include>MediaFlagVars</include>
 		</control>
 	</include>
 	<include name="Arcade.Template.Mini">
@@ -1786,7 +1786,7 @@
 			<height>40</height>
 			<align>center</align>
 			<aligny>center</aligny>
-			<font>font18</font>
+			<font>font16</font>
 			<label>$INFO[ListItem.Label]</label>
 			<textcolor>TitleTextColor</textcolor>
 			<scroll>false</scroll>
@@ -1858,13 +1858,13 @@
 				<top>195</top>
 				<width>860</width>
 				<height>150</height>
-				<font>font12plus</font>
+				<font>font12</font>
 				<align>justify</align>
 				<textcolor>NormalTextColor</textcolor>
 				<label>$INFO[ListItem.Plot]</label>
 				<autoscroll time="2000" delay="3000" repeat="5000">!Skin.HasSetting(Disable.AutoScroll)</autoscroll>
 			</control>
-			<control type="label">
+			<control type="fadelabel">
 				<left>100</left>
 				<top>425</top>
 				<width>965</width>
@@ -1913,7 +1913,7 @@
 				<bottom>530</bottom>
 				<texture colordiffuse="66000000" border="5">listselect_fo.png</texture>
 			</control>
-			<control type="label">
+			<control type="fadelabel">
 				<left>100</left>
 				<top>425</top>
 				<width>965</width>
@@ -1952,7 +1952,7 @@
 				<top>195</top>
 				<width>970</width>
 				<height>150</height>
-				<font>font12plus</font>
+				<font>font12</font>
 				<align>justify</align>
 				<textcolor>NormalTextColor</textcolor>
 				<label>$INFO[ListItem.Plot]</label>
@@ -1996,13 +1996,13 @@
 				<top>195</top>
 				<width>760</width>
 				<height>150</height>
-				<font>font12plus</font>
+				<font>font12</font>
 				<align>justify</align>
 				<textcolor>NormalTextColor</textcolor>
 				<label>$INFO[ListItem.Plot]</label>
 				<autoscroll time="2000" delay="3000" repeat="5000">!Skin.HasSetting(Disable.AutoScroll)</autoscroll>
 			</control>
-			<control type="label">
+			<control type="fadelabel">
 				<left>100</left>
 				<top>425</top>
 				<width>965</width>
@@ -2071,7 +2071,7 @@
 				<bordertexture border="6" colordiffuse="BorderDiffuse">listselect_fo.png</bordertexture>
 				<bordersize>6</bordersize>
 			</control>
-			<control type="label">
+			<control type="fadelabel">
 				<left>100</left>
 				<top>425</top>
 				<width>965</width>
@@ -2102,7 +2102,7 @@
 				<top>195</top>
 				<width>860</width>
 				<height>150</height>
-				<font>font12plus</font>
+				<font>font12</font>
 				<align>justify</align>
 				<textcolor>NormalTextColor</textcolor>
 				<label>$INFO[ListItem.Plot]</label>
@@ -2130,7 +2130,7 @@
 		</control>
 	</include>
 	<!-- Unused Templates -->
-	<include name="Arcade.Template.Maximum">
+	<!-- <include name="Arcade.Template.Maximum">
 		<control type="image">
 			<left>50</left>
 			<top>140</top>
@@ -2167,7 +2167,7 @@
 			<align>left</align>
 			<aligny>center</aligny>
 			<textcolor>NormalTextColor</textcolor>
-			<font>font20</font>
+			<font>font16</font>
 			<label>[UPPERCASE]$INFO[ListItem.Studio][/UPPERCASE]</label>
 			<scroll>false</scroll>
 		</control>
@@ -2289,5 +2289,5 @@
 			<texture background="true" colordiffuse="TitleTextColor">$INFO[ListItem.Rating,starrating/,.png]</texture>
 			<aspectratio align="right" aligny="center">keep</aspectratio>
 		</control>
-	</include>
+	</include> -->
 </includes>

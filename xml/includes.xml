@@ -85,7 +85,7 @@
          <top>-16</top>
          <width>464</width>
          <height>1112</height>
-         <texturefocus border="16">dialog_context.png</texturefocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
          <texturenofocus border="16">dialog_context.png</texturenofocus>
          <colordiffuse>dialog</colordiffuse>
       </control>
@@ -95,12 +95,13 @@
          <onfocus condition="String.IsEmpty(Window(Home).Property(MediaMenu))">SetFocus(9050)</onfocus>
          <onfocus condition="!String.IsEmpty(Window(Home).Property(MediaMenu))">ClearProperty(MediaMenu,Home)</onfocus>
          <onfocus condition="!String.IsEmpty(Window(Home).Property(MediaMenu))">SetFocus(50)</onfocus>
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
       </control>
       <control type="button">
          <left>420</left>
          <width>30</width>
          <height>1080</height>
-         <texturefocus />
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
          <onfocus>SetProperty(MediaMenu,True,home)</onfocus>
          <visible>system.getbool(input.enablemouse) + !Skin.HasSetting(KioskMode.Enabled)</visible>
       </control>
@@ -126,7 +127,7 @@
          <onclick>$PARAM[CloseIconDialogClose2]</onclick>
          <onclick>$PARAM[ClearMediaMenu]</onclick>
          <onclick>$PARAM[CloseIconSetFocus]</onclick>
-         <texturefocus />
+        <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
          <texturenofocus />
          <align>center</align>
          <visible>$PARAM[CloseIconVisibility]</visible>
@@ -394,8 +395,8 @@
                <textwidth>352</textwidth>
                <include>ButtonCommonValues</include>
                <label>19138</label>
-               <onclick condition="IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVTimerRules)</onclick>
-               <onclick condition="!IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimerRules)</onclick>
+               <onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVTimerRules)</onclick>
+               <onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimerRules)</onclick>
             </control>
             <control type="button" id="103">
                <description>Timers</description>
@@ -774,7 +775,7 @@
                   <label>$INFO[ListItem.Label]</label>
                </control>
             </focusedlayout>
-            <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Control.GetLabel(312).index(1)]&amp;&amp;limit=8</content>
+            <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;id=$INFO[Control.GetLabel(312).index(1)]&amp;limit=8</content>
          </control>
       </control>
    </include>
@@ -885,7 +886,7 @@
    </include>
    <include name="OverlayExtendedInfo">
       <control type="group">
-         <visible>!IsEmpty(ListItem.DBID)</visible>
+         <visible>!String.IsEmpty(ListItem.DBID)</visible>
          <left>$PARAM[OverlayExtendedLeft]</left>
          <top>$PARAM[OverlayExtendedTop]</top>
          <control type="image">
@@ -942,48 +943,48 @@
          <orientation>horizontal</orientation>
          <include>VisibleFadeEffect</include>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>130</width>
             <control type="image">
-               <include>MediaFlagVars</include>
                <width>130</width>
                <height>$PARAM[height]</height>
                <!-- <texture fallback="flags/mpaa/NR.png">$VAR[RatingFlagVar]</texture> -->
                <texture>$VAR[RatingFlagVar]</texture>
                <!-- <visible> !Window.IsVisible(movieinformation)</visible> -->
+               <include>MediaFlagVars</include>
             </control>
          </control>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>75</width>
             <control type="image">
-               <include>MediaFlagVars</include>
                <width>75</width>
                <height>$PARAM[height]</height>
                <texture>flags/videoresolution/3d.png</texture>
                <visible>ListItem.IsStereoscopic</visible>
+               <include>MediaFlagVars</include>
             </control>
          </control>
          <control type="image">
-            <include>MediaFlagVars</include>
             <width>75</width>
             <height>$PARAM[height]</height>
             <texture>$VAR[VideoSourceFlagVar,flags/source/,.png]</texture>
+            <include>MediaFlagVars</include>
          </control>
          <control type="image">
-            <include>MediaFlagVars</include>
             <width>110</width>
             <height>$PARAM[height]</height>
             <texture>$INFO[ListItem.VideoAspect,flags/aspectratio/,.png]</texture>
+            <include>MediaFlagVars</include>
          </control>
          <control type="image">
-            <include>MediaFlagVars</include>
             <width>75</width>
             <height>$PARAM[height]</height>
             <texture>$INFO[ListItem.VideoResolution,flags/videoresolution/,.png]</texture>
+            <include>MediaFlagVars</include>
          </control>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>130</width>
             <height>$PARAM[height]</height>
             <control type="label">
@@ -992,27 +993,27 @@
                <visible>String.IsEqual(Control.GetLabel(30001),blank.png)</visible>
             </control>
             <control type="image" id="30001">
-               <include>MediaFlagVars</include>
                <width>130</width>
                <height>$PARAM[height]</height>
                <texture fallback="blank.png">$INFO[ListItem.VideoCodec,flags/videocodec/,.png]</texture>
+               <include>MediaFlagVars</include>
             </control>
          </control>
          <control type="image">
-            <include>MediaFlagVars</include>
             <width>130</width>
             <height>$PARAM[height]</height>
             <texture>$INFO[Listitem.HdrType,flags/videohdr/,.png]</texture>
+            <include>MediaFlagVars</include>
          </control>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>130</width>
             <height>$PARAM[height]</height>
             <control type="image" id="30002">
-               <include>MediaFlagVars</include>
                <width>130</width>
                <height>$PARAM[height]</height>
                <texture fallback="blank.png">$INFO[ListItem.AudioCodec,flags/audiocodec/,.png]</texture>
+               <include>MediaFlagVars</include>
             </control>
             <control type="label">
                <label>$INFO[ListItem.AudioCodec]</label>
@@ -1021,33 +1022,33 @@
             </control>
          </control>
          <control type="image">
-            <include>MediaFlagVars</include>
             <width>130</width>
             <height>$PARAM[height]</height>
             <texture>$INFO[ListItem.AudioChannels,flags/audiochannel/,.png]</texture>
             <!-- <visible>!String.IsEmpty(ListItem.AudioChannels)</visible> -->
+            <include>MediaFlagVars</include>
          </control>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>75</width>
             <control type="image">
-               <include>MediaFlagVars</include>
                <width>75</width>
                <height>$PARAM[height]</height>
                <texture>flags/cc.png</texture>
                <visible>!String.IsEmpty(ListItem.SubtitleLanguage) + ![$EXP[isTvshow] | $EXP[isSeason] | $EXP[isEpisode] | Control.IsVisible(500) | Control.IsVisible(501) |
 						Control.IsVisible(57) | Control.IsVisible(55)]</visible>
+               <include>MediaFlagVars</include>
             </control>
          </control>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>75</width>
             <control type="image">
-               <include>MediaFlagVars</include>
                <height>$PARAM[height]</height>
                <width>75</width>
                <texture fallback="blank.png">resource://resource.images.studios.white/$INFO[ListItem.Studio,,.png]</texture>
                <visible>[$EXP[isTvshow] | $EXP[isSeason]] + !Window.IsVisible(movieinformation)</visible>
+               <include>MediaFlagVars</include>
             </control>
          </control>
       </control>
@@ -1063,19 +1064,19 @@
          <orientation>horizontal</orientation>
          <include>VisibleFadeEffect</include>
          <control type="image">
-            <include>MediaFlagVars</include>
             <height>$PARAM[height]</height>
             <texture fallback="blank.png">$VAR[AudioSourceFlagVar,flags/audiosource/,.png]</texture>
+            <include>MediaFlagVars</include>
          </control>
          <control type="group">
-            <include>MediaFlagVars</include>
+            <!-- <include>MediaFlagVars</include> -->
             <width>130</width>
             <control type="image">
-               <include>MediaFlagVars</include>
                <width>130</width>
                <height>$PARAM[height]</height>
                <texture fallback="blank.png">resource://resource.images.studios.white/$INFO[ListItem.Studio,,.png]</texture>
-               <visible>!IsEmpty(ListItem.Studio)</visible>
+               <visible>!String.IsEmpty(ListItem.Studio)</visible>
+               <include>MediaFlagVars</include>
             </control>
          </control>
       </control>
@@ -1181,7 +1182,7 @@
             </focusedlayout>
             <content>
                <include condition="!Skin.HasSetting(Disable.MainQuicknav)">skinshortcuts-mainmenu</include>
-               <include>skinshortcuts-group-quicknav</include>
+               <!-- <include>skinshortcuts-group-quicknav</include> -->
             </content>
          </control>
          <control type="button" id="9014">
@@ -1213,13 +1214,13 @@
       <control type="button" id="98765">
          <description>Quicknav</description>
          <label>31248</label>
-         <include>ButtonCommonValues</include>
          <visible>System.HasAddon(script.skinshortcuts) + !Skin.HasSetting(Disable.Quicknav)</visible>
          <onclick condition="Integer.IsGreater(Container(9013).NumItems,0)">SetFocus(9013)</onclick>
          <onclick condition="!Integer.IsGreater(Container(9013).NumItems,0)">SetFocus(9014)</onclick>
+         <include>ButtonCommonValues</include>
       </control>
    </include>
-   <include name="AudioDSPPanelContent">
+   <!-- <include name="AudioDSPPanelContent">
       <itemlayout height="138" width="860">
          <control type="image">
             <top>10</top>
@@ -1278,7 +1279,7 @@
             <label>$INFO[ListItem.Property(Description)]</label>
          </control>
       </focusedlayout>
-   </include>
+   </include> -->
    <include name="VideoDebugContent">
       <control type="label">
          <height>50</height>
@@ -1483,7 +1484,6 @@
       <param name="downid"/>
       <definition>
          <control type="list" id="$PARAM[controlid]">
-            <movement>6</movement>
             <top>115</top>
             <left>30</left>
             <right>20</right>
@@ -1495,7 +1495,6 @@
             <onright>noop</onright>
             <preloaditems>2</preloaditems>
             <orientation>horizontal</orientation>
-            <focusposition>2</focusposition>
             <itemlayout width="310" height="490">
                <control type="group">
                   <top>10</top>
@@ -1669,7 +1668,6 @@
       <param name="downid"/>
       <definition>
          <control type="list" id="$PARAM[controlid]">
-            <movement>6</movement>
             <top>115</top>
             <left>30</left>
             <right>20</right>
@@ -1681,7 +1679,6 @@
             <onright>noop</onright>
             <preloaditems>2</preloaditems>
             <orientation>horizontal</orientation>
-            <focusposition>2</focusposition>
             <itemlayout width="590" height="490">
                <control type="group">
                   <top>10</top>
@@ -1856,13 +1853,12 @@
       <param name="fontcolor">grey</param>
       <definition>
          <itemlayout width="$PARAM[width]" height="$PARAM[height]">
-            <control type="group">
+            <!-- <control type="group">
                <visible>ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)</visible>
                <control type="image">
                   <left>20</left>
                   <width>40</width>
                   <aspectratio align="left">keep</aspectratio>
-                  <aligny>center</aligny>
                   <texture>icons/pvr/timers/recording.png</texture>
                   <visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
                </control>
@@ -1870,7 +1866,6 @@
                   <left>20</left>
                   <width>40</width>
                   <aspectratio align="left">keep</aspectratio>
-                  <aligny>center</aligny>
                   <texture>icons/pvr/timers/bell.png</texture>
                   <visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
                </control>
@@ -1882,12 +1877,11 @@
                   <align>$PARAM[align]</align>
                   <font>$PARAM[font]</font>
                   <aligny>center</aligny>
-                  <!-- <textcolor>$PARAM[fontcolor]</textcolor> -->
                   <label>$INFO[ListItem.Label]</label>
                </control>
-            </control>
+            </control> -->
             <control type="group">
-               <visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+               <!-- <visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible> -->
                <control type="label">
                   <left>20</left>
                   <top>0</top>
@@ -1902,22 +1896,20 @@
             </control>
          </itemlayout>
          <focusedlayout width="$PARAM[width]" height="$PARAM[height]">
-            <control type="image">
+            <!-- <control type="image">
                <left>0</left>
                <top>0</top>
                <right>0</right>
                <bottom>0</bottom>
                <texture colordiffuse="BorderDiffuse"
                   border="5">listselect_fo.png</texture>
-               <!-- <animation effect="fade" start="100" end="50" time="0">UnFocus</animation> -->
-            </control>
-            <control type="group">
+            </control> -->
+            <!-- <control type="group">
                <visible>ListItem.Property(PVR.IsRecordingTimer) | ListItem.Property(PVR.IsRemindingTimer)</visible>
                <control type="image">
                   <left>20</left>
                   <width>40</width>
                   <aspectratio align="left">keep</aspectratio>
-                  <aligny>center</aligny>
                   <texture>icons/pvr/timers/recording.png</texture>
                   <visible>ListItem.Property(PVR.IsRecordingTimer)</visible>
                </control>
@@ -1925,7 +1917,6 @@
                   <left>20</left>
                   <width>40</width>
                   <aspectratio align="left">keep</aspectratio>
-                  <aligny>center</aligny>
                   <texture>icons/pvr/timers/bell.png</texture>
                   <visible>ListItem.Property(PVR.IsRemindingTimer)</visible>
                </control>
@@ -1941,9 +1932,9 @@
                   <label>$INFO[ListItem.Label]</label>
                   <scroll>true</scroll>
                </control>
-            </control>
+            </control> -->
             <control type="group">
-               <visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible>
+               <!-- <visible>!ListItem.Property(PVR.IsRecordingTimer) + !ListItem.Property(PVR.IsRemindingTimer)</visible> -->
                <control type="label">
                   <left>20</left>
                   <top>0</top>

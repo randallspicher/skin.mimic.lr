@@ -5,7 +5,7 @@
 	<onload condition="!String.IsEmpty(Window(home).Property(Window.HasSettings))">ClearProperty(Window.HasSettings,Home)</onload>
 	<onunload>SetProperty(Window.HasSettings,True,home)</onunload>
 	<onload>ClearProperty(MediaMenu,Home)</onload>
-	<allowoverlay>no</allowoverlay>
+
 	<controls>
 		<include>CommonBackground</include>
 		<control type="image">
@@ -183,7 +183,7 @@
 					<top>120</top>
 					<width>1316</width>
 					<height>839</height>
-					<font>font35_title</font>
+					<font>font32_title</font>
 					<align>center</align>
 					<label>$LOCALIZE[284]</label>
 					<include>VisibleFadeEffect</include>

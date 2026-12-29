@@ -8,6 +8,10 @@
       </include>
    </includes>
    <!-- PROPERTY DEFINITIONS -->
+
+<property name="background" type="background" />
+
+
    <!-- Widget -->
    <property name="widget" type="widget" templateonly="false"/>
    <property name="widgetTarget" templateonly="false"/>
@@ -107,18 +111,15 @@
       </options>
    </property>
    <!-- InfoLine -->
-   <property name="InfoLine">
+   <property name="infoLine">
       <options>
-         <option value="movie_library_stats" label="$LOCALIZE[31052]"/>
-         <option value="tvshow_library_stats" label="$LOCALIZE[31053]"/>
-         <option value="musicvideo_library_stats" label="$LOCALIZE[31085]"/>
-         <option value="music_library_stats" label="$LOCALIZE[31054]"/>
-         <option value="pvr_stats" label="$LOCALIZE[31058]"/>
-         <option value="weather" label="$LOCALIZE[20088]"/>
-         <option value="system_info" label="$LOCALIZE[130]"/>
-         <option value="path_stats_movies" label="$LOCALIZE[31097]"/>
-         <option value="path_stats_tvshows" label="$LOCALIZE[31098]"/>
-         <option value="path_stats_musicvideos" label="$LOCALIZE[31099]"/>
+         <option value="info_pvr" label="$LOCALIZE[31058]"/>
+         <option value="info_weather" label="$LOCALIZE[20088]"/>
+         <option value="info_system" label="$LOCALIZE[130]"/>
+         <option value="info_movies" label="$LOCALIZE[31097]"/>
+         <option value="info_tvshows" label="$LOCALIZE[31098]"/>
+         <option value="info_music" label="$LOCALIZE[31099]"/>
+         <option value="info_musicvideos" label="$LOCALIZE[31406]"/>
       </options>
    </property>
    <!-- FALLBACKS -->
@@ -158,8 +159,9 @@
       </group>
       <!-- Non-widget buttons -->
       <!-- <button id="310" property="background" type="background" title="$LOCALIZE[31053]" /> -->
-      <button id="510"
-         property="InfoLine"
+        <button id="310" property="background" title="$LOCALIZE[31404]" showNone="true" showIcons="true" />
+        <button id="510"
+         property="infoLine"
          title="$LOCALIZE[31053]"
          showIcons="false"/>
       <!-- <button id="519" property="widgetLiveTV" type="toggle" title="$LOCALIZE[31273]" />  -->

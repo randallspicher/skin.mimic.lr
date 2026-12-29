@@ -4,7 +4,6 @@
     <animation effect="slide" start="0,-140" end="0,0" time="240">WindowOpen</animation>
     <animation effect="slide" start="0,0" end="0,-140" time="180">WindowClose</animation>
     <coordinates>
-        <system>1</system>
         <left>600</left>
         <top>-12</top>
     </coordinates>
@@ -40,9 +39,6 @@
                 <top>60</top>
                 <width>630</width>
                 <height>30</height>
-                <aligny>center</aligny>
-                <texturefocus />
-                <texturenofocus />
                 <texturesliderbar>osd_slider_bg_2.png</texturesliderbar>
                 <textureslidernib>osd_slider_nibNF.png</textureslidernib>
                 <textureslidernibfocus>osd_slider_nib.png</textureslidernibfocus>

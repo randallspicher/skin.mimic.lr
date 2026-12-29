@@ -2,7 +2,6 @@
 <window>
     <defaultcontrol always="true">11</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>0</left>
         <top>0</top>
     </coordinates>
@@ -170,8 +169,8 @@
                 <height>1044</height>
                 <onleft>11</onleft>
                 <onright>NextChannelGroup</onright>
-                <ondown>61</ondown>
-                <onup>61</onup>
+                <!-- <ondown>61</ondown> -->
+                <!-- <onup>61</onup> -->
                 <orientation>vertical</orientation>
             </control>
         </control>

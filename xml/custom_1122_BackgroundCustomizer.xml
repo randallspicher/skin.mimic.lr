@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1122" type="dialog">
     <defaultcontrol always="true">90100</defaultcontrol>
-    <coordinates>
-        <system>1</system>
-        <left>457</left>
-        <top>198</top>
-    </coordinates>
     <include>Animation.Dialog</include>
     <onunload condition="!String.IsEmpty(Skin.String(ItemToEdit.MultiFanart))">Skin.SetString($INFO[Window(Home).Property(Mimic.Temp)],$INFO[Skin.String(ItemToEdit.MultiFanart)])</onunload>
     <onunload condition="!String.IsEmpty(Skin.String(ItemToEdit.BGType))">Skin.SetString($INFO[Window(Home).Property(Mimic.BGType)],$INFO[Skin.String(ItemToEdit.BGType)])</onunload>
     <controls>
+        <!-- <left>457</left> -->
+        <!-- <top>198</top> -->
         <include content="DialogBackgroundCommons">
             <param name="DialogBackgroundWidth" value="1006" />
             <param name="DialogBackgroundHeight" value="684" />

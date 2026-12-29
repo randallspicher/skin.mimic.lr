@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1127" type="dialog">
     <defaultcontrol always="true">90100</defaultcontrol>
-    <coordinates>
-        <system>1</system>
-        <left>614</left>
-        <top>330</top>
-    </coordinates>
+        <!-- <left>614</left> -->
+        <!-- <top>330</top> -->
     <include>Animation.Dialog</include>
     <controls>
         <include content="DialogBackgroundCommons">
