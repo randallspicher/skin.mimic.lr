@@ -56,7 +56,7 @@
 						<left>200</left>
 						<top>30</top>
 						<width>475</width>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<height>15</height>
 						<font>font13</font>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -68,7 +68,7 @@
 						<top>30</top>
 						<width>475</width>
 						<height>180</height>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<font>font12</font>
 						<scroll>true</scroll>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -80,7 +80,7 @@
 						<top>30</top>
 						<width>475</width>
 						<height>180</height>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<font>font12</font>
 						<scroll>true</scroll>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -92,7 +92,7 @@
 						<top>30</top>
 						<width>475</width>
 						<height>180</height>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<font>font12</font>
 						<scroll>true</scroll>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -156,7 +156,7 @@
 						<left>200</left>
 						<top>30</top>
 						<width>475</width>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<height>15</height>
 						<font>font13</font>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -168,7 +168,7 @@
 						<top>30</top>
 						<width>475</width>
 						<height>180</height>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<font>font12</font>
 						<scroll>true</scroll>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -180,7 +180,7 @@
 						<top>30</top>
 						<width>475</width>
 						<height>180</height>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<font>font12</font>
 						<scroll>true</scroll>
 						<selectedcolor>SelectedColor</selectedcolor>
@@ -192,7 +192,7 @@
 						<top>30</top>
 						<width>475</width>
 						<height>180</height>
-						<valign>top</valign>
+						<aligny>top</aligny>
 						<font>font12</font>
 						<scroll>true</scroll>
 						<selectedcolor>SelectedColor</selectedcolor>

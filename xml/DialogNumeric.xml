@@ -3,7 +3,6 @@
     <defaultcontrol always="true">21</defaultcontrol>
     <include>Animation.Dialog</include>
     <coordinates>
-        <system>2</system>
         <left>760</left>
         <top>262</top>
     </coordinates>

@@ -128,7 +128,6 @@
         <textoffsetx>0</textoffsetx>
         <textoffsety>0</textoffsety>
         <aligny>center</aligny>
-        <pulseonselect>false</pulseonselect>
     </default>
     <default type="spincontrolex">
         <left>0</left>
@@ -178,8 +177,6 @@
     <default type="slider">
         <left>0</left>
         <top>0</top>
-        <controloffsetx>75</controloffsetx>
-        <controloffsety>0</controloffsety>
         <orientation>horizontal</orientation>
     </default>
     <default type="sliderex">
@@ -205,13 +202,11 @@
         <left>0</left>
         <top>0</top>
         <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
-        <pulseonselect>false</pulseonselect>
     </default>
     <default type="resize">
         <left>0</left>
         <top>0</top>
         <texturefocus colordiffuse="FocusColor" border="5">listselect_fo.png</texturefocus>
-        <pulseonselect>false</pulseonselect>
     </default>
     <default type="edit">
         <left>0</left>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
     <defaultcontrol always="true">10</defaultcontrol>
-    <allowoverlay>no</allowoverlay>
     <onload condition="String.IsEmpty(Skin.String(musicvis.background))">Skin.SetString(musicvis.background,fanart)</onload>
     <onload condition="!System.HasAddon(script.tv.show.next.aired)">Skin.SetBool(Disable.NextAired)</onload>
     <controls>

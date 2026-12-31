@@ -68,7 +68,7 @@
         <texturenofocus>blank.png</texturenofocus>
         <onclick>noop</onclick>
     </include>
-    <include name="SettingsPanelButtonsValues">
+    <!-- <include name="SettingsPanelButtonsValues">
         <height>90</height>
         <width>1256</width>
         <textoffsetx>15</textoffsetx>
@@ -76,7 +76,7 @@
         <aligny>top</aligny>
         <font>font15</font>
         <onclick>noop</onclick>
-    </include>
+    </include> -->
     <!-- Media Flags -->
     <include name="MediaFlagVars">
 <!-- 		<width>130</width> -->

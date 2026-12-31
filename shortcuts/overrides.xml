@@ -15,7 +15,7 @@
     <visibleoverride group="mainmenu" condition="Library.HasContent(TVShows)">ActivateWindow(Videos,sources://video/,return)</visibleoverride>
     <visibleoverride group="mainmenu" condition="Library.HasContent(Music)">ActivateWindow(MusicLibrary,sources://music/,return)</visibleoverride>
     <visibleoverride group="mainmenu" condition="Library.HasContent(MusicVideos)">ActivateWindow(Videos,sources://video/,return)</visibleoverride>
-    <visibleoverride group="mainmenu" condition="!IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</visibleoverride>
+    <visibleoverride group="mainmenu" condition="!String.IsEmpty(Weather.Plugin)">ReplaceWindow(servicesettings,weather)</visibleoverride>
 
     <!-- Menu thumbnails -->
     <thumbnailBrowseDefault>special://skin/extras/icons/</thumbnailBrowseDefault>
@@ -85,7 +85,7 @@
     <!-- Backgrounds -->
     <backgroundBrowse>True</backgroundBrowse>
     <background label="::PLAYLIST::">playlistBackground</background>
-    <background label="31084" condition="!IsEmpty(Skin.String(weatherfanart.path))">weatherBackground</background>
+    <background label="31084" condition="!String.IsEmpty(Skin.String(weatherfanart.path))">weatherBackground</background>
 
     <!-- Infoline -->
     <propertySettings property="InfoLine" title="Select InfoLine" />
@@ -123,7 +123,7 @@
     <widget label="136" icon="DefaultPlaylist.png" name="136" type="videos" path="special://videoplaylists/" target="video">myplaylists</widget>
     <widget label="5">settings</widget>
     <widget label="1034" icon="DefaultFile.png" name="1034" type="" path="$INCLUDE[skinshortcuts-submenu]" target="">mysubmenu</widget>
-    <widget label="12600" condition="!IsEmpty(Weather.Plugin)">weather</widget>
+    <widget label="12600" condition="!String.IsEmpty(Weather.Plugin)">weather</widget>
 
     <!-- Widget Icon Aspect Ratio -->
     <propertySettings property="widgetIcon" title="$LOCALIZE[31242]" showNone="False" />

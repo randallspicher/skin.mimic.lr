@@ -2,11 +2,9 @@
 <window>
     <defaultcontrol>190</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>0</left>
         <top>0</top>
     </coordinates>
-    <allowoverlay>no</allowoverlay>
     <controls>
         <control type="list" id="100">
             <left>-10</left>

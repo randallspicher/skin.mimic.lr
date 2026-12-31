@@ -2,15 +2,6 @@
 <includes>
 
 
-	<include name="FullScreenFanArtPlacement">
-        <left>0</left>
-        <top>0</top>
-        <width>1920</width>
-        <height>1080</height>
-		<fadetime>400</fadetime>
-		<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-		<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-	</include>
 
 	<include name="MusicVisStandardView">
 
@@ -52,7 +43,7 @@
 		</visible>
 		<control type="panel" id="9032">
 			<include>FullScreenFanArtPlacement</include>
-			<viewtype label="31086">icons</viewtype>
+			<viewtype label="31086">icon</viewtype>
 			<onleft>9032</onleft>
 			<onright>9032</onright>
 			<onup>9032</onup>
@@ -128,7 +119,7 @@
 		<control type="fadelabel">
 			<left>0</left>
 			<top>0</top>
-			<heigth>1080</heigth>
+			<height>1080</height>
 			<width>FullscreenWidth</width>
 			<scroll>true</scroll>
 			<scrollout>true</scrollout>
@@ -146,7 +137,7 @@
 		<control type="fadelabel">
 			<left>0</left>
 			<top>0</top>
-			<heigth>1920</heigth>
+			<height>1920</height>
 			<width>1080</width>
 			<scroll>true</scroll>
 			<scrollout>true</scrollout>

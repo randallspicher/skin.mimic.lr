@@ -3,9 +3,9 @@
 
 	<!-- playback controls -->
 
-	<variable name="IconSet">
+	<!-- <variable name="IconSet">
 		<value>default</value>
-	</variable>
+	</variable> -->
 
 	<variable name="Icon-Circle">
 		<value>&#xF189;</value>
@@ -45,9 +45,9 @@
 	<variable name="Icon-AudioHigh">
 		<value>&#xF0E2;</value>
 	</variable>
-	<variable name="Icon-AudioMedium">
-		<value>&#xF0E3;</value>
-	</variable>
+	<!-- <variable name="Icon-AudioMedium"> -->
+		<!-- <value>&#xF0E3;</value> -->
+	<!-- </variable> -->
 	<variable name="Icon-AudioLow">
 		<value>&#xF7E2;</value><!-- speaker with L -->
 		<value>&#xF0E5;</value><!-- speaker with slash -->
@@ -134,13 +134,15 @@
 	<variable name="Icon-Maximize">
 		<value>&#xF1E0;</value><!-- picture with expandish corners -->
 	</variable>
-	<variable name="Icon-Minimize">
-		<value>&#xF1ED;</value><!-- square with expandish corners -->
-	</variable>
+	<!-- <variable name="Icon-Minimize"> -->
+		<!-- <value>&#xF1ED;</value> -->
+		<!-- square with expandish corners -->
+	<!-- </variable> -->
 
-	<variable name="Icon-Display">
-		<value>&#xF1E0;</value><!-- picture with expandish corners -->
-	</variable>
+	<!-- <variable name="Icon-Display"> -->
+		<!-- <value>&#xF1E0;</value> -->
+		<!-- picture with expandish corners -->
+	<!-- </variable> -->
 
 	<variable name="Icon-Timer">
 		<value>&#xF219;</value>
@@ -282,12 +284,14 @@
 	<variable name="Icon-StepForward">
 		<value>&#xF197;</value><!-- plain |>-->
 	</variable>
-	<variable name="Icon-StepBack">
-		<value>&#xF198;</value><!-- plain |>-->
-	</variable>
-	<variable name="Icon-Eject">
-		<value>&#xF199;</value><!-- plain -->
-	</variable>
+	<!-- <variable name="Icon-StepBack"> -->
+		<!-- <value>&#xF198;</value> -->
+		<!-- plain |>-->
+	<!-- </variable> -->
+	<!-- <variable name="Icon-Eject"> -->
+		<!-- <value>&#xF199;</value> -->
+		<!-- plain -->
+	<!-- </variable> -->
 
 
 
@@ -327,5 +331,3 @@
 
 
 </includes>
-
-

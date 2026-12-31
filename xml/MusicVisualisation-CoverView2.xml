@@ -135,7 +135,7 @@
 		</visible>
 		<control type="panel" id="9032">
 			<include>FanArtPlacement</include>
-			<viewtype label="31086">icons</viewtype>
+			<viewtype label="31086">icon</viewtype>
 			<onleft>9032</onleft>
 			<onright>9032</onright>
 			<onup>9032</onup>
@@ -174,7 +174,7 @@
 		<control type="fadelabel">
 			<left>0</left>
 			<top>0</top>
-			<heigth>1080</heigth>
+			<height>1080</height>
 			<width>FullscreenWidth</width>
 			<scroll>true</scroll>
 			<scrollout>true</scrollout>
@@ -193,7 +193,7 @@
 		<control type="fadelabel">
 			<left>0</left>
 			<top>0</top>
-			<heigth>1920</heigth>
+			<height>1920</height>
 			<width>1080</width>
 			<scroll>true</scroll>
 			<scrollout>true</scrollout>
@@ -266,7 +266,6 @@
 						<!-- <width>1000</width> -->
 						<!-- <height>35</height> -->
 						<left>30</left>
-						<shadowcolor>FF000000</shadowcolor>
 						<info>Player.Progress</info>
 					</control>
 					<control type="label">
@@ -305,7 +304,6 @@
 						<itemgap>10</itemgap>
 						<orientation>horizontal</orientation>
 						<include>VisibleFadeEffect</include>
-						<shadowcolor>FF000000</shadowcolor>
 						<visible>Player.Forwarding | Player.Rewinding</visible>
 						<usecontrolcoords>true</usecontrolcoords>
 						<control type="label">
@@ -361,7 +359,7 @@
 					<!-- <width>700</width> -->
 					<height>30</height>
 					<align>center</align>
-					<font>font12_textbox</font>
+					<font>font12</font>
 					<scroll>true</scroll>
 					<shadowcolor>FF000000</shadowcolor>
 					<!-- <label>$INFO[MusicPlayer.offset(1).Artist,, - ]$INFO[MusicPlayer.offset(1).TrackNumber,, - ]$INFO[MusicPlayer.offset(1).Title]</label> -->

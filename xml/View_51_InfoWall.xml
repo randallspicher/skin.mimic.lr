@@ -19,7 +19,7 @@
 				<ondown>51</ondown>
 				<pagecontrol>60</pagecontrol>
 				<preloaditems>2</preloaditems>
-				<viewtype label="31021">icons</viewtype>
+				<viewtype label="31021">icon</viewtype>
 				<visible>Container.Content(favourites) | Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(sets)</visible>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
 
@@ -205,7 +205,7 @@
 						<texture background="true">$VAR[Art1Image]</texture>
 					</control>
 					<control type="group">
-						<visible>[String.IsEmpty(ListItem.Art(clearlogo))+String.IsEmpty(ListItem(landscape))]</visible>
+						<visible>[String.IsEmpty(ListItem.Art(clearlogo))+String.IsEmpty(ListItem.Art(landscape))]</visible>
 						<control type="textbox">
 							<left>16</left>
 							<top>6</top>
@@ -251,7 +251,7 @@
 							<texture background="true">$VAR[Art1Image]</texture>
 						</control>
 						<control type="group">
-							<visible>[String.IsEmpty(ListItem.Art(clearlogo))+String.IsEmpty(ListItem(landscape))]</visible>
+							<visible>[String.IsEmpty(ListItem.Art(clearlogo))+String.IsEmpty(ListItem.Art(landscape))]</visible>
 							<control type="textbox">
 								<left>16</left>
 								<top>6</top>
@@ -306,7 +306,7 @@
 				<ondown>51</ondown>
 				<pagecontrol>60</pagecontrol>
 				<preloaditems>2</preloaditems>
-				<viewtype label="31021">icons</viewtype>
+				<viewtype label="31021">icon</viewtype>
 				<visible>Container.Content(artists) | Container.Content(albums)</visible>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
 

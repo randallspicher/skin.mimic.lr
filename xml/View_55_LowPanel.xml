@@ -97,7 +97,7 @@
                     <top>25</top>
                     <width>750</width>
                     <height>130</height>
-                    <font>font35_title</font>
+                    <font>font32_title</font>
                     <wrapmultiline>true</wrapmultiline>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEqual(Control.GetLabel(9991),blank.png)</visible>
@@ -229,7 +229,7 @@
                     <top>25</top>
                     <width>750</width>
                     <height>130</height>
-                    <font>font35_title</font>
+                    <font>font32_title</font>
                     <wrapmultiline>true</wrapmultiline>
                     <label>$INFO[ListItem.Label]</label>
                     <visible>String.IsEqual(Control.GetLabel(9991),blank.png)</visible>

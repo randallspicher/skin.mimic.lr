@@ -3,7 +3,6 @@
 <!--     <defaultcontrol always="true">602</defaultcontrol> -->
     <defaultcontrol always="true">709</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>0</left>
         <top>0</top>
     </coordinates>
@@ -41,7 +40,6 @@
             <animation effect="slide" start="0,-120" end="0,0" time="240" tween="quadratic">WindowOpen</animation>
             <animation effect="slide" end="0,-120" start="0,0" time="240" tween="quadratic">WindowClose</animation>
             <width>FullscreenWidth</width>
-            <align>center</align>
             <control type="image">
                 <top>-16</top>
                 <left>-16</left>
@@ -79,8 +77,7 @@
 
                 <control type="button" id="702">
    				<!--   SPACER HERE -->
-                    <left condition="Skin.HasSetting(Enable.TouchScreen)">24</left>
-                    <texturefocus colordiffuse="FocusColor">osd/button_bg.png</texturefocus>
+                   <animation effect="slide" end="24,0" time="0" condition="Skin.HasSetting(Enable.TouchScreen)">Conditional</animation>                    <texturefocus colordiffuse="FocusColor">osd/button_bg.png</texturefocus>
                     <texturenofocus colordiffuse="22ffffff">osd/button_bg.png</texturenofocus>
                     <width>64</width>
                     <height>64</height>

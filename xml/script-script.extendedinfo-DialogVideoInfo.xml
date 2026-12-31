@@ -12,7 +12,7 @@
 				<left>729</left>
 				<width>1950</width>
 				<height>1080</height>
-				<texture fallback="common/black.png">$INFO[Window.Property(ImageFilter)]</texture>
+				<texture fallback="black.png">$INFO[Window.Property(ImageFilter)]</texture>
 			</control>
 			<control type="image">
 				<left>729</left>
@@ -25,7 +25,7 @@
 			<control type="button" id="20000">
 				<height>0</height>
 				<width>0</width>
-				<texturefocus>-</texturefocus>
+				
 				<left>-5000</left>
 				<onfocus>SetFocus(132)</onfocus>
 				<onclick>noop</onclick>
@@ -34,7 +34,7 @@
 			<control type="button" id="20001">
 				<height>0</height>
 				<width>0</width>
-				<texturefocus>-</texturefocus>
+				
 				<left>-5000</left>
 				<onclick>noop</onclick>
 				<visible allowhiddenfocus="true">Control.HasFocus(20001)</visible>
@@ -201,10 +201,10 @@
 								<height>400</height>
 								<control type="radiobutton" id="6001">
 									<label>$ADDON[script.extendedinfo 32129]</label>
-									<textureradioonfocus colordiffuse="FFFAFAFA">-</textureradioonfocus>
+									<!-- <textureradioonfocus colordiffuse="FFFAFAFA">-</textureradioonfocus> -->
 									<textureradioofffocus colordiffuse="FFFAFAFA">extendedinfo/icons/heart.png</textureradioofffocus>
 									<textureradiooffnofocus colordiffuse="FF999999">extendedinfo/icons/heart.png</textureradiooffnofocus>
-									<textureradioonnofocus colordiffuse="FF999999">-</textureradioonnofocus>
+									<!-- <textureradioonnofocus colordiffuse="FF999999">-</textureradioonnofocus> -->
 									<left>0</left>
 									<top>0</top>
 									<width>280</width>
@@ -237,7 +237,7 @@
 									<width>280</width>
 									<textoffsetx>0</textoffsetx>
 									<textoffsety>0</textoffsety>
-									<font>font45_title</font>
+									<font>font32_title</font>
 									<textcolor>FFFAFAFA</textcolor>
 									<animation effect="fade" start="100" end="70" time="0" condition="!Skin.HasSetting(Disable.Animations)+!Control.HasFocus(6001)">Conditional</animation>
 									<label>$INFO[Window.Property(rated)]</label>
@@ -401,7 +401,7 @@
 							<top>0</top>
 							<width>1042</width>
 							<height>1</height>
-							<texture>info/infopanel_line.png</texture>
+							<texture>extendedinfo/info/infopanel_line.png</texture>
 						</control>
 						<control type="grouplist">
 							<left>20</left>
@@ -422,7 +422,7 @@
 							<control type="image">
 								<width>2</width>
 								<height>71</height>
-								<texture>info/upright.png</texture>
+								<texture>extendedinfo/info/upright.png</texture>
 								<visible>!String.IsEmpty(Window.Property(VideoCodec))</visible>
 							</control>
 							<control type="image" id="900013">
@@ -436,7 +436,7 @@
 							<control type="image">
 								<width>2</width>
 								<height>71</height>
-								<texture>info/upright.png</texture>
+								<texture>extendedinfo/info/upright.png</texture>
 								<visible>!String.IsEmpty(Window.Property(AudioCodec))</visible>
 							</control>
 							<control type="image" id="900014">
@@ -450,7 +450,7 @@
 							<control type="image">
 								<width>2</width>
 								<height>71</height>
-								<texture>info/upright.png</texture>
+								<texture>extendedinfo/info/upright.png</texture>
 								<visible>!String.IsEmpty(Window.Property(VideoResolution))</visible>
 							</control>
 							<control type="image" id="900015">
@@ -464,7 +464,7 @@
 							<control type="image">
 								<width>2</width>
 								<height>71</height>
-								<texture>info/upright.png</texture>
+								<texture>extendedinfo/info/upright.png</texture>
 								<visible>!String.IsEmpty(Window.Property(VideoAspect))</visible>
 							</control>
 							<!-- Language flags -->
@@ -675,7 +675,7 @@
 							<top>71</top>
 							<width>1042</width>
 							<height>1</height>
-							<texture>info/infopanel_line.png</texture>
+							<texture>extendedinfo/info/infopanel_line.png</texture>
 						</control>
 					</control>
 					<control type="group" id="50111">
@@ -1200,7 +1200,7 @@
 							<top>45</top>
 							<width>700</width>
 							<height>300</height>
-							<label fallback="N / A">$INFO[Window.Property(set.overview)]</label>
+							<label fallback="$LOCALIZE[10006]">$INFO[Window.Property(set.overview)]</label>
 							<font>font12</font>
 							<textcolor>FFFAFAFA</textcolor>
 <!-- 							<autoscroll delay="10000" time="2000" repeat="10000">true</autoscroll> -->
@@ -1716,7 +1716,7 @@
 										<left>50</left>
 										<width>273</width>
 										<height>100</height>
-										<texture fallback="flags/source/default.png">$INFO[ListItem.Thumb]</texture>
+										<texture fallback="extendedinfo/flags/source/default.png">$INFO[ListItem.Thumb]</texture>
 										<aspectratio aligny="center" align="center">keep</aspectratio>
 									</control>
 									<control type="textbox">
@@ -1753,7 +1753,7 @@
 										<left>50</left>
 										<width>273</width>
 										<height>100</height>
-										<texture fallback="flags/source/default.png">$INFO[ListItem.Thumb]</texture>
+										<texture fallback="extendedinfo/flags/source/default.png">$INFO[ListItem.Thumb]</texture>
 										<aspectratio aligny="center" align="center">keep</aspectratio>
 									</control>
 									<control type="textbox">
@@ -1830,7 +1830,7 @@
 										<left>30</left>
 										<width>313</width>
 										<height>100</height>
-										<texture fallback="flags/source/default.png">$INFO[ListItem.Thumb]</texture>
+										<texture fallback="extendedinfo/flags/source/default.png">$INFO[ListItem.Thumb]</texture>
 										<aspectratio aligny="center" align="center">keep</aspectratio>
 									</control>
 									<control type="textbox">
@@ -1867,7 +1867,7 @@
 										<left>30</left>
 										<width>313</width>
 										<height>100</height>
-										<texture fallback="flags/source/default.png">$INFO[ListItem.Thumb]</texture>
+										<texture fallback="extendedinfo/flags/source/default.png">$INFO[ListItem.Thumb]</texture>
 										<aspectratio aligny="center" align="center">keep</aspectratio>
 									</control>
 									<control type="textbox">
@@ -2774,14 +2774,13 @@
 							<animation effect="slide" start="0,0" end="90,0" time="0" condition="!Skin.HasSetting(Disable.Animations)+!String.IsEmpty(Window.Property(Top250))">Conditional</animation>
 							<width>1018</width>
 							<height>200</height>
-							<aligny>top</aligny>
 							<itemgap>0</itemgap>
 							<orientation>vertical</orientation>
 							<control type="label">
 								<width>1018</width>
 								<height>50</height>
 								<label>$INFO[Window.Property(season),,x]$INFO[Window.Property(episode),,: ]$INFO[Window.Property(Title)]</label>
-								<font>font45_title</font>
+								<font>font32_title</font>
 								<scroll>true</scroll>
 							</control>
 						</control>
@@ -2794,14 +2793,14 @@
 							<top>90</top>
 							<width>1042</width>
 							<height>1</height>
-							<texture>info/infopanel_line.png</texture>
+							<texture>extendedinfo/info/infopanel_line.png</texture>
 						</control>
 						<control type="image">
 							<left>0</left>
 							<top>170</top>
 							<width>1042</width>
 							<height>1</height>
-							<texture>info/infopanel_line.png</texture>
+							<texture>extendedinfo/info/infopanel_line.png</texture>
 						</control>
 						<control type="grouplist">
 							<left>-25</left>
@@ -2817,7 +2816,7 @@
 								<height>67</height>
 								<visible>!String.IsEqual(Window.Property(type),Season) + !String.IsEqual(Window.Property(type),episode)</visible>
 								<aspectratio align="center">keep</aspectratio>
-								<texture colordiffuse="FFFAFAFA" fallback="flags/rating/MPAA_NR_Certificate_US.png">$INFO[Window.Property(mpaa),flags/rating/,.png]</texture>
+								<texture colordiffuse="FFFAFAFA" fallback="extendedinfo/flags/rating/MPAA_NR_Certificate_US.png">$INFO[Window.Property(mpaa),flags/rating/,.png]</texture>
 							</control>
 							<control type="group">
 								<left>0</left>
@@ -2827,7 +2826,7 @@
 									<left>0</left>
 									<height>79</height>
 									<width>2</width>
-									<texture>info/upright.png</texture>
+									<texture>extendedinfo/info/upright.png</texture>
 								</control>
 								<control type="label">
 									<left>0</left>
@@ -2859,7 +2858,7 @@
 									<left>0</left>
 									<height>79</height>
 									<width>2</width>
-									<texture>info/upright.png</texture>
+									<texture>extendedinfo/info/upright.png</texture>
 								</control>
 								<control type="label">
 									<left>0</left>
@@ -2889,7 +2888,7 @@
 								<height>79</height>
 								<width>2</width>
 								<visible>!String.IsEqual(Window.Property(type),Season)</visible>
-								<texture>info/upright.png</texture>
+								<texture>extendedinfo/info/upright.png</texture>
 							</control>
 							<control type="group">
 								<width>220</width>
@@ -2925,7 +2924,7 @@
 									<top>1</top>
 									<height>79</height>
 									<width>2</width>
-									<texture>info/upright.png</texture>
+									<texture>extendedinfo/info/upright.png</texture>
 								</control>
 								<control type="label">
 									<left>0</left>
@@ -2958,7 +2957,7 @@
 									<top>1</top>
 									<height>79</height>
 									<width>2</width>
-									<texture>info/upright.png</texture>
+									<texture>extendedinfo/info/upright.png</texture>
 								</control>
 								<control type="label">
 									<left>0</left>
@@ -2991,7 +2990,7 @@
 									<top>1</top>
 									<height>79</height>
 									<width>2</width>
-									<texture>info/upright.png</texture>
+									<texture>extendedinfo/info/upright.png</texture>
 								</control>
 								<control type="label">
 									<left>0</left>

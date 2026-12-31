@@ -4,7 +4,6 @@
 	<coordinates>
 		<left>0</left>
 		<top>0</top>
-		<system>1</system>
 	</coordinates>
 	<controls>
 		<include content="SideBladeCloseIcon">
@@ -59,7 +58,7 @@
 					<selected>!Skin.HasSetting(Disable.IconView)</selected>
 					<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(episodes) | Container.Content(seasons) | Container.Content(sets) |
 						Container.Content(musicvideos) | Container.Content(videos) | [Container.Content(artists) + !Window.IsActive(videos)] | [Container.Content(albums) + !Window.IsActive(videos)]
-						| [Container.Content(files) + Container(500).HasFiles]</visible>
+						| [Container.Content(files)]</visible>
 					<visible>!String.Contains(Container.FolderPath,plugin://plugin.library.node.editor/)</visible>
 				</control>
 				<control type="radiobutton" id="1295">
@@ -133,7 +132,7 @@
 					<onclick>Skin.ToggleSetting(Disable.WallView)</onclick>
 					<selected>!Skin.HasSetting(Disable.WallView)</selected>
 					<visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(seasons) | [Container.Content(artists) +
-						!Window.IsActive(videos)] | [Container.Content(albums) + !Window.IsActive(videos)] | [Container.Content(images) + Container(509).HasFiles]</visible>
+						!Window.IsActive(videos)] | [Container.Content(albums) + !Window.IsActive(videos)] | [Container.Content(images)]</visible>
 				</control>
 				<control type="radiobutton" id="1302">
 					<description>Panel</description>
@@ -160,7 +159,7 @@
 					<selected>!Skin.HasSetting(Disable.GalleryView)</selected>
 					<!-- <visible>[Container.Content(movies) | Container.Content(tvshows) | [Container.Content(images) + Container(504).HasFiles] | [Container.Content(artists) + !Window.IsActive(videos)]] 
 						+ !Container.Content(addons)</visible> -->
-					<visible>[Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | [Container.Content(images) + Container(504).HasFiles]
+					<visible>[Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.Content(seasons) | [Container.Content(images)]
 						| Container.Content(artists) | Container.Content(albums)] + !Container.Content(addons)</visible>
 				</control>
 				<control type="radiobutton" id="1309">

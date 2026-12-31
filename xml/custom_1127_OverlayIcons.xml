@@ -2,7 +2,6 @@
 <window id="1127" type="dialog">
     <defaultcontrol always="true">90100</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>614</left>
         <top>330</top>
     </coordinates>

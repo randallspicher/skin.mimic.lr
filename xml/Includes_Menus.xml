@@ -228,7 +228,7 @@
 								<align>right</align>
 								<textcolor>TitleTextColor</textcolor>
 								<visible>String.Contains(ListItem.Property(hasSubmenu),True) + Skin.HasSetting(Enable.CombineMenus)</visible>
-								<visible>!String.IsEqual(ListItem.Property("submenuVisibility"),Window(10000).Property("submenuVisibility"))</visible>
+								<visible>!String.IsEqual(ListItem.Property("submenuVisibility"),Window(home).Property("submenuVisibility"))</visible>
 								<animation effect="rotate" time="0" start="0" end="-90" condition="!Skin.HasSetting(Disable.Animations)">Conditional</animation>
 							</control>
 						</control>
@@ -741,7 +741,7 @@
 
 		</definition>
 	</include>
-	<include name="ButtonMenuList">
+	<!-- <include name="ButtonMenuList">
 		<left>0</left>
 		<top>80</top>
 		<width>600</width>
@@ -797,7 +797,7 @@
 				<label>$INFO[ListItem.Label]</label>
 			</control>
 		</focusedlayout>
-	</include>
+	</include> -->
 
 
 

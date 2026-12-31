@@ -2,7 +2,6 @@
 <window>
     <defaultcontrol always="true">3</defaultcontrol>
     <coordinates>
-        <system>1</system>
         <left>287</left>
         <top>198</top>
     </coordinates>

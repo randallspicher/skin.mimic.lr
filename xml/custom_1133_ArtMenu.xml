@@ -5,7 +5,6 @@
 	<coordinates>
 		<left>0</left>
 		<top>0</top>
-		<system>1</system>
 	</coordinates>
 	<controls>
 		<include content="SideBladeCloseIcon">
@@ -81,5 +80,3 @@
 		</control>
 	</controls>
 </window>
-
-

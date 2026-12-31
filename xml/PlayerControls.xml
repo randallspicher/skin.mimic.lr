@@ -3,7 +3,6 @@
     <defaultcontrol always="true">202</defaultcontrol>
     <visible>Window.IsActive(PlayerControls) + !Window.IsActive(FullscreenVideo) + !Window.IsActive(Visualisation)</visible>
     <coordinates>
-        <system>1</system>
         <left>0</left>
         <top>0</top>
     </coordinates>
@@ -27,8 +26,8 @@
                 <itemgap>0</itemgap>
                 <scrolltime tween="sine">200</scrolltime>
                 <orientation>horizontal</orientation>
-                <onup>700</onup>
-                <ondown>707</ondown>
+                <!-- <onup>700</onup> -->
+                <!-- <ondown>707</ondown> -->
                 <onleft>202</onleft>
                 <onright>202</onright>
                 <control type="button" id="700">

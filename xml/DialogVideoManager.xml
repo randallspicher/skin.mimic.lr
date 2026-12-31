@@ -27,8 +27,6 @@
 				<left>60</left>
 				<width>400</width>
 				<height>600</height>
-				<align>center</align>
-				<aligny>center</aligny>
 				<aspectratio>keep</aspectratio>
 				<texture fallback="DefaultVideo.png" background="true">$VAR[VideoVersionPosterVar]</texture>
 			</control>
@@ -49,7 +47,7 @@
 					<top>20</top>
 					<left>20</left>
 					<height>580</height>
-					<onleft>9001</onleft>
+					<!-- <onleft>9001</onleft> -->
 					<onright>60</onright>
 					<pagecontrol>60</pagecontrol>
 					<scrolltime>200</scrolltime>
@@ -78,9 +76,9 @@
 				<right>40</right>
 				<height>44</height>
 				<scroll>true</scroll>
-				<font>font20_title</font>
+				<font>font16_title</font>
 				<textcolor>99FFFFFF</textcolor>
-				<shadowcolor>text_shadow</shadowcolor>
+				<shadowcolor>shadow</shadowcolor>
 				<haspath>false</haspath>
 				<label>$INFO[Container(50).ListItem.FileNameAndPath]</label>
 				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
@@ -96,7 +94,6 @@
 				<height>800</height>
 				<onleft condition="Integer.IsGreater(Container(50).NumItems,0)">100</onleft>
 				<align>center</align>
-				<aligny>top</aligny>
 				<scrolltime tween="quadratic">200</scrolltime>
 
 				<control type="button" id="21">
@@ -124,7 +121,6 @@
 				<control type="button" id="24">
 					<description>Rename Version/Version Type</description>
 					<label>40004</label>
-<!-- 					<label>31550</label> -->
 					<visible>Window.IsVisible(managevideoversions)</visible>
 				</control>
 

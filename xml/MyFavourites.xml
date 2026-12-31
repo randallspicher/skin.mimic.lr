@@ -4,7 +4,6 @@
 	<defaultcontrol always="true">50</defaultcontrol>
     <views>50,52,507,51,57,59,500,501,502,504,505,509,520,55,900,902,903,909</views>
     <menucontrol>9051</menucontrol>
-    <allowoverlay>true</allowoverlay>
     <onload>SetProperty(Window.HasSettings,True,home)</onload>
     <onload>ClearProperty(MediaMenu,Home)</onload>
     <onunload>ClearProperty(MediaMenu,Home)</onunload>
